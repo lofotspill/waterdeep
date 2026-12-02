@@ -90,7 +90,10 @@ input.strong { font-weight: 700; font-size: 14px; }
 input.small { font-size: 12px; color: var(--muted); }
 .loanrow { display: grid; grid-template-columns: minmax(0, 1.2fr) 64px minmax(0, 1fr) auto; gap: 6px; }
 .loanrow.three { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) auto; }
-input.narrow { width: 64px; } input.narrow2 { width: 84px; flex: 0 0 auto; }
+input.narrow { width: 64px; }
+.pctwrap { position: relative; display: block; min-width: 0; }
+.pctwrap::after { content: '%'; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 600; pointer-events: none; }
+.pctwrap input.pctin { width: 100%; padding-right: 26px; text-align: right; } input.narrow2 { width: 84px; flex: 0 0 auto; }
 .loan { display: grid; gap: 6px; padding: 8px 10px; border-radius: 16px; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.8); }
 .loan.done { opacity: .6; }
 .lhead { display: flex; align-items: baseline; gap: 8px; } .lhead .grow { flex: 1; }
@@ -1208,7 +1211,7 @@ function renderLoans() {
   const root = $('#bank-loans'); if (!root) return;
   const B = S.bank;
   const amt = h('input', { type: 'text', placeholder: 'Beløp, f.eks. 500 gp', 'aria-label': 'Lånebeløp', 'data-key': 'loan-amt', autocomplete: 'off' });
-  const rate = h('input', { type: 'text', placeholder: 'Rente %', value: '2', 'aria-label': 'Rente i prosent per tenday', 'data-key': 'loan-rate', autocomplete: 'off', class: 'narrow' });
+  const rate = h('input', { type: 'text', placeholder: '0', value: '2', inputmode: 'decimal', 'aria-label': 'Rente i prosent per tenday', 'data-key': 'loan-rate', autocomplete: 'off', class: 'pctin' });
   const why = h('input', { type: 'text', placeholder: 'Til hva?', 'aria-label': 'Hva lånet gjelder', 'data-key': 'loan-why', autocomplete: 'off' });
   const take = () => {
     const r = parseMoney(amt.value, 'gp'); const pr = parseFloat(String(rate.value).replace(',', '.'));
@@ -1225,7 +1228,7 @@ function renderLoans() {
       h('div', { class: 'bkrow' }, h('span', { class: 'muted' }, 'Bank'), txtIn(B.bankName, 'Navn på banken', 'bk-name', v => { if (v) B.bankName = v; bankSave(); }, '', 'plain strong')),
       h('div', { class: 'bkrow' }, h('span', { class: 'muted' }, 'Rådgiver'), txtIn(B.advisor, 'Navn på rådgiveren', 'bk-adv', v => { if (v) B.advisor = v; bankSave(); }, '', 'plain'))),
     h('div', { class: 'sub' }, 'Ta opp lån'),
-    h('div', { class: 'loanrow' }, amt, rate, why, h('button', { type: 'button', class: 'btn primary small', onclick: take }, 'Ta opp')),
+    h('div', { class: 'loanrow' }, amt, h('span', { class: 'pctwrap', title: 'Rente i prosent per tenday' }, rate), why, h('button', { type: 'button', class: 'btn primary small', onclick: take }, 'Ta opp')),
     paySelect('pay-loan'),
     msgEl(estUi.loan, estUi.loanKind),
     h('div', { class: 'sub' }, 'Lån', total ? h('span', { class: 'subnum' }, 'Skylder ' + fmtCp(total)) : null),
