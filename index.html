@@ -37,26 +37,100 @@ body {
 .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .bg svg { width: 100%; height: 100%; display: block; }
 .moon { --m: calc((100vw - min(100vw, 1120px)) / 2 + 8px); --w: clamp(0px, calc(var(--m) - 28px), 96px);
-  position: absolute; top: 104px; left: calc((var(--m) - var(--w)) / 2); width: var(--w); aspect-ratio: 1; border-radius: 50%;
+  position: absolute; top: 74px; left: calc((var(--m) - var(--w)) / 2); width: var(--w); aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle at 36% 38%, rgba(220,200,185,.65) 0 8%, transparent 9%), radial-gradient(circle at 64% 64%, rgba(220,200,185,.5) 0 6%, transparent 7%), #fff6e6;
   box-shadow: 0 0 40px 22px rgba(255,243,223,.5), 0 0 110px 60px rgba(255,243,223,.22); }
 @media (max-width: 960px) { .moon { display: none; } }
+.bg svg.dragon { position: absolute; top: 2px; left: 0; width: 112px; height: auto; opacity: 0; filter: drop-shadow(0 4px 10px rgba(60,40,110,.25)); }
+.dragon .wing { transform-box: view-box; }
+.dragon .w1 { transform-origin: 128px 60px; } .dragon .w2 { transform-origin: 140px 58px; }
+@media (prefers-reduced-motion: no-preference) {
+  .dragon { animation: dfly 46s linear infinite; animation-delay: 4s; }
+  .dragon .w1 { animation: dflap1 1.3s ease-in-out infinite; }
+  .dragon .w2 { animation: dflap2 1.3s ease-in-out infinite; }
+}
+@keyframes dfly {
+  0% { transform: translate(-160px, 18px) rotate(-5deg); opacity: 0; }
+  3% { opacity: .6; }
+  25% { transform: translate(25vw, -6px) rotate(3deg); }
+  45% { transform: translate(50vw, 10px) rotate(-2deg); }
+  62% { transform: translate(78vw, -4px) rotate(2deg); opacity: .6; }
+  72% { transform: translate(calc(100vw + 40px), 6px) rotate(0deg); opacity: 0; }
+  100% { transform: translate(calc(100vw + 40px), 6px); opacity: 0; }
+}
+@keyframes dflap1 { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-38deg); } }
+@keyframes dflap2 { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(36deg); } }
 button, input, select { font: inherit; color: inherit; }
 .top {
   width: 100%; max-width: 1120px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   padding: 14px 16px 8px;
 }
-.top { position: relative; justify-content: flex-end; align-items: flex-start; min-height: 84px; }
-.ptabs { display: inline-flex; gap: 4px; margin-top: 8px; padding: 4px; border-radius: 999px; pointer-events: auto;
+.top { position: relative; justify-content: flex-end; align-items: flex-start; min-height: 52px; }
+.ptabs { display: inline-flex; gap: 4px; margin-top: 0; padding: 4px; border-radius: 999px; pointer-events: auto;
   background: rgba(255,255,255,.28); border: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 6px 18px rgba(70,50,120,.18); }
 .ptab { border: 0; background: transparent; color: #fff; font-weight: 700; font-size: 13px; padding: 4px 14px; border-radius: 999px; cursor: pointer; text-shadow: 0 1px 6px rgba(60,40,110,.4); }
 .ptab:hover { background: rgba(255,255,255,.22); }
 .ptab[aria-pressed=true] { background: rgba(255,255,255,.88); color: var(--accent); text-shadow: none; box-shadow: 0 2px 8px rgba(70,50,120,.18); }
 main[hidden] { display: none !important; }
-main.pbank { grid-template-columns: 236px minmax(0, 1fr) 272px; grid-template-rows: minmax(0, 1fr); }
-main.pmanor { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+main.pbank, main.pmanor { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+main.pbank { grid-template-columns: 236px minmax(0, 1fr) 330px; }
+.g-c1 { grid-area: 1 / 1 / 3 / 2; } .g-c2a { grid-area: 1 / 2; } .g-c2b { grid-area: 2 / 2; } .g-c3a { grid-area: 1 / 3; } .g-c3b { grid-area: 2 / 3; }
+.col > .grow1 { flex: 1 1 0; min-height: 0; }
+.wbody .sub { display: flex; align-items: baseline; gap: 8px; }
+.subnum { margin-left: auto; letter-spacing: 0; text-transform: none; font-size: 12px; color: var(--ink); }
+.payfrom { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; font-size: 12px; color: var(--muted); font-weight: 600; }
+.payfrom select { padding: 4px 8px; font-size: 12px; }
+.bankcard { display: grid; gap: 4px; padding: 8px 10px; border-radius: 16px; background: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.8); }
+.bkrow { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 6px; }
+input.plain { background: transparent; border-color: transparent; box-shadow: none; padding: 3px 6px; }
+input.plain:hover, input.plain:focus { background: rgba(255,255,255,.55); border-color: rgba(255,255,255,.85); }
+input.strong { font-weight: 700; font-size: 14px; }
+input.small { font-size: 12px; color: var(--muted); }
+.loanrow { display: grid; grid-template-columns: minmax(0, 1.2fr) 64px minmax(0, 1fr) auto; gap: 6px; }
+.loanrow.three { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) auto; }
+input.narrow { width: 64px; } input.narrow2 { width: 84px; flex: 0 0 auto; }
+.loan { display: grid; gap: 6px; padding: 8px 10px; border-radius: 16px; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.8); }
+.loan.done { opacity: .6; }
+.lhead { display: flex; align-items: baseline; gap: 8px; } .lhead .grow { flex: 1; }
+.lnums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.lnums small { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.lnums b { font-variant-numeric: tabular-nums; font-size: 13px; }
+b.neg, span.neg { color: var(--bad); } b.pos, span.pos { color: var(--good); }
+.item.shop { display: grid; grid-template-columns: minmax(0, 1fr) 44px auto 24px; gap: 5px; padding: 5px 8px; }
+.item.shop .nm { grid-column: 1 / -1; }
+input.big { font-size: 17px; }
+.item.shop2 { display: grid; grid-template-columns: minmax(0, 1fr) 80px 24px; gap: 5px; }
+input.money { padding: 3px 6px; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+input.qty { padding: 3px 4px; text-align: center; font-size: 12px; }
+.btn.stat { text-transform: capitalize; }
+.btn.stat.bestilt { background: rgba(227,165,74,.25); }
+.btn.stat.pågår { background: rgba(143,99,220,.22); color: var(--accent); }
+.pbar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.5); overflow: hidden; border: 1px solid rgba(255,255,255,.8); }
+.pbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; }
+.bigpct { font-size: 26px; font-weight: 700; } .bigpct small { font-size: 12px; color: var(--muted); font-weight: 600; }
+.kv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; font-size: 12px; }
+.kv > span { color: var(--muted); } .kv > b { text-align: right; font-variant-numeric: tabular-nums; }
+.kv input.money { width: 86px; justify-self: end; }
+.room, .supp { display: grid; gap: 2px; padding: 5px 8px 5px 12px; border-radius: 14px; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.8); position: relative; }
+.room::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; border-radius: 4px; background: #d7cbe9; }
+.room.done::before { background: #3fb5a3; }
+.rtop { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(80px, 1.4fr) 44px 24px; gap: 8px; align-items: center; }
+.supp .rtop { grid-template-columns: auto auto 1fr 24px; }
+.rtop input[type=range] { width: 100%; accent-color: #8f63dc; }
+.rpct { font-size: 12px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.mhead, .mrow { display: grid; grid-template-columns: 26px minmax(0, 1.4fr) minmax(0, 1fr) 70px 70px 74px 24px; gap: 5px; align-items: center; }
+.mhead { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 0 8px; }
+.mrow { padding: 4px 8px; border-radius: 14px; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.8); }
+.mrow.off { opacity: .55; }
+.mrow select { padding: 3px 6px; font-size: 12px; }
+.mprof { font-size: 12px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.onbtn { width: 22px; height: 22px; border-radius: 7px; border: 1px solid rgba(120,100,170,.35); background: rgba(255,255,255,.5); color: #fff; font-size: 12px; font-weight: 700; padding: 0; cursor: pointer; }
+.onbtn.on { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; }
+.stackform { display: grid; gap: 6px; }
+.runres { display: grid; gap: 4px; padding: 8px 10px; border-radius: 16px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85); font-size: 13px; }
+.runamt { font-size: 22px; font-weight: 700; }
 .accbtn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px; text-align: left; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.8); border-radius: 14px; padding: 7px 11px; cursor: pointer; font-weight: 600; }
 .accbtn small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .accbtn[aria-pressed=true] { background: rgba(255,255,255,.9); border-color: var(--accent); box-shadow: 0 0 0 2px rgba(143,99,220,.25); }
@@ -86,10 +160,12 @@ main {
 }
 body.loading main { opacity: .75; }
 main > .widget, main > .col { min-height: 0; max-height: none; }
-.g-notes { grid-area: 1 / 1; } .g-init { grid-area: 1 / 2; } .g-bank { grid-area: 1 / 3; }
-.g-left2 { grid-area: 2 / 1; } .g-recap { grid-area: 2 / 2; } .g-rules { grid-area: 2 / 3; }
-#w-npc { flex-shrink: 0; }
-#w-conv { flex: 1 1 auto; }
+.g-init { grid-area: 1 / 2; } .g-bank { grid-area: 1 / 3; }
+.g-left2 { grid-area: 1 / 1 / 3 / 2; } .g-recap { grid-area: 2 / 2; } .g-rules { grid-area: 2 / 3; }
+#w-npc { flex: 1 1 auto; min-height: 0; }
+#w-conv { flex: 0 0 auto; }
+#npc { flex: 1 1 auto; }
+.npcinline { max-height: none; overflow-y: auto; flex: 1 1 auto; min-height: 0; padding: 2px 4px 2px 0; scrollbar-width: thin; scrollbar-color: rgba(120,90,190,.5) transparent; }
 .g-recap, .g-rules { overflow: hidden; }
 .recap { overflow: auto; padding-right: 4px; scrollbar-width: thin; }
 .recap p { margin: 0 0 7px; font-size: 13px; line-height: 1.45; }
@@ -183,6 +259,7 @@ details > summary { cursor: pointer; color: var(--muted); font-size: 12px; font-
 /* npc og ark */
 .nlist[hidden] { display: none; }
 .npcdrop { overflow-y: scroll; overscroll-behavior: contain; }
+.npcinline::-webkit-scrollbar { width: 8px; } .npcinline::-webkit-scrollbar-thumb { background: rgba(120,90,190,.45); border-radius: 8px; }
 .npcdrop::-webkit-scrollbar { width: 10px; }
 .npcdrop::-webkit-scrollbar-track { background: rgba(140,110,200,.12); border-radius: 8px; margin: 6px 0; }
 .npcdrop::-webkit-scrollbar-thumb { background: rgba(120,90,190,.55); border-radius: 8px; border: 2px solid rgba(255,255,255,.6); }
@@ -340,6 +417,9 @@ details.addwrap[open] { padding-bottom: 8px; }
   .cb { grid-template-columns: 44px repeat(5, minmax(0, 1fr)) 26px; }
   .cb .nm { grid-column: 2 / -1; }
   #combat, .cscroll { overflow: visible; }
+  .loanrow, .loanrow.three { grid-template-columns: 1fr 1fr; }
+  .mhead { display: none; }
+  .mrow { grid-template-columns: 26px minmax(0, 1fr) 70px 24px; }
 
   .addform { grid-template-columns: repeat(3, 1fr); }
   .addform .wide { grid-column: 1 / -1; }
@@ -354,9 +434,14 @@ details.addwrap[open] { padding-bottom: 8px; }
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a99be0"/><stop offset=".38" stop-color="#d7a8e2"/><stop offset=".62" stop-color="#f6b9d2"/><stop offset=".84" stop-color="#ffd8c5"/><stop offset="1" stop-color="#ffe9d2"/></linearGradient>
 <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a9dc"/><stop offset="1" stop-color="#8d86cf"/></linearGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#fff3df" stop-opacity=".9"/><stop offset="1" stop-color="#fff3df" stop-opacity="0"/></radialGradient>
-</defs><rect width="1600" height="900" fill="url(#sky)"/><circle cx="518" cy="58" r="1" fill="#fff" opacity="0.39"/><circle cx="857" cy="127" r="1" fill="#fff" opacity="0.85"/><circle cx="344" cy="38" r="2" fill="#fff" opacity="0.39"/><circle cx="145" cy="146" r="1" fill="#fff" opacity="0.87"/><circle cx="1009" cy="197" r="1" fill="#fff" opacity="0.67"/><circle cx="635" cy="322" r="1" fill="#fff" opacity="0.66"/><circle cx="213" cy="144" r="1" fill="#fff" opacity="0.66"/><circle cx="896" cy="228" r="1" fill="#fff" opacity="0.67"/><circle cx="1022" cy="129" r="1" fill="#fff" opacity="0.66"/><circle cx="990" cy="169" r="2" fill="#fff" opacity="0.78"/><circle cx="745" cy="306" r="1.6" fill="#fff" opacity="0.51"/><circle cx="1271" cy="234" r="1.2" fill="#fff" opacity="0.40"/><circle cx="480" cy="168" r="1.6" fill="#fff" opacity="0.75"/><circle cx="461" cy="324" r="1" fill="#fff" opacity="0.63"/><circle cx="264" cy="119" r="2" fill="#fff" opacity="0.58"/><circle cx="1539" cy="35" r="1.6" fill="#fff" opacity="0.54"/><circle cx="560" cy="169" r="2" fill="#fff" opacity="0.39"/><circle cx="150" cy="96" r="1" fill="#fff" opacity="0.38"/><circle cx="1122" cy="217" r="2" fill="#fff" opacity="0.51"/><circle cx="617" cy="224" r="1" fill="#fff" opacity="0.87"/><circle cx="569" cy="205" r="2" fill="#fff" opacity="0.38"/><circle cx="1229" cy="51" r="1.2" fill="#fff" opacity="0.57"/><circle cx="1467" cy="169" r="1.2" fill="#fff" opacity="0.60"/><circle cx="879" cy="293" r="2" fill="#fff" opacity="0.83"/><circle cx="445" cy="143" r="1.6" fill="#fff" opacity="0.73"/><circle cx="609" cy="84" r="1" fill="#fff" opacity="0.45"/><circle cx="371" cy="85" r="2" fill="#fff" opacity="0.81"/><circle cx="292" cy="100" r="1.2" fill="#fff" opacity="0.58"/><circle cx="591" cy="191" r="1.2" fill="#fff" opacity="0.73"/><circle cx="825" cy="208" r="1" fill="#fff" opacity="0.60"/><circle cx="1394" cy="315" r="2" fill="#fff" opacity="0.57"/><circle cx="631" cy="164" r="2" fill="#fff" opacity="0.38"/><circle cx="108" cy="77" r="1.2" fill="#fff" opacity="0.41"/><circle cx="961" cy="43" r="1.2" fill="#fff" opacity="0.65"/><circle cx="1518" cy="206" r="1" fill="#fff" opacity="0.83"/><circle cx="983" cy="58" r="1.6" fill="#fff" opacity="0.88"/><circle cx="964" cy="162" r="1" fill="#fff" opacity="0.82"/><circle cx="1589" cy="159" r="2" fill="#fff" opacity="0.52"/><circle cx="231" cy="250" r="1.6" fill="#fff" opacity="0.61"/><circle cx="1107" cy="175" r="1.2" fill="#fff" opacity="0.87"/><g opacity=".38" fill="#fff"><ellipse cx="300" cy="190" rx="90" ry="20"/><ellipse cx="340" cy="176" rx="50" ry="18"/><ellipse cx="254" cy="182" rx="40" ry="14"/></g><g opacity=".38" fill="#fff"><ellipse cx="760" cy="120" rx="72" ry="16"/><ellipse cx="792" cy="109" rx="40" ry="14"/><ellipse cx="723" cy="114" rx="32" ry="11"/></g><g opacity=".38" fill="#fff"><ellipse cx="980" cy="300" rx="99" ry="22"/><ellipse cx="1024" cy="285" rx="55" ry="20"/><ellipse cx="929" cy="291" rx="44" ry="15"/></g><g opacity=".38" fill="#fff"><ellipse cx="1450" cy="330" rx="81" ry="18"/><ellipse cx="1486" cy="317" rx="45" ry="16"/><ellipse cx="1409" cy="323" rx="36" ry="13"/></g><g opacity=".38" fill="#fff"><ellipse cx="120" cy="360" rx="72" ry="16"/><ellipse cx="152" cy="349" rx="40" ry="14"/><ellipse cx="83" cy="354" rx="32" ry="11"/></g><path d="M380 640 L700 380 L820 450 L1010 250 L1160 400 L1300 330 L1600 560 L1600 700 L380 700Z" fill="#b6a8e6" opacity=".55"/><path d="M560 660 L880 300 L1000 380 L1120 270 L1420 600 L1420 700 L560 700Z" fill="#9d8fd6" opacity=".6"/><path d="M880 300 L930 345 L900 350 L880 335 L850 352 L836 340Z" fill="#fff" opacity=".5"/><path d="M1120 270 L1160 310 L1135 314 L1120 300 L1100 316 L1086 304Z" fill="#fff" opacity=".45"/><g fill="#a393d6" opacity="0.75"><rect x="-20" y="606" width="32" height="144" rx="2"/><polygon points="-23,606 -4,577 15,606"/><rect x="14" y="644" width="42" height="106" rx="2"/><polygon points="11,644 35,606 59,644"/><rect x="60" y="630" width="33" height="120" rx="2"/><rect x="58" y="624" width="37" height="8" rx="2"/><rect x="93" y="610" width="48" height="140" rx="2"/><ellipse cx="117" cy="610" rx="24" ry="20"/><rect x="139" y="577" width="43" height="173" rx="2"/><rect x="149" y="538" width="23" height="40" rx="2"/><polygon points="146,538 161,507 175,538"/><rect x="184" y="585" width="28" height="165" rx="2"/><rect x="191" y="556" width="15" height="29" rx="2"/><polygon points="188,556 198,536 209,556"/><rect x="209" y="608" width="49" height="142" rx="2"/><ellipse cx="233" cy="608" rx="24" ry="20"/><rect x="262" y="571" width="45" height="179" rx="2"/><rect x="272" y="529" width="25" height="41" rx="2"/><polygon points="269,529 284,498 299,529"/><rect x="307" y="573" width="50" height="177" rx="2"/><polygon points="304,573 332,528 360,573"/><rect x="355" y="565" width="32" height="185" rx="2"/><rect x="362" y="528" width="17" height="37" rx="2"/><polygon points="359,528 371,506 383,528"/><rect x="386" y="611" width="39" height="139" rx="2"/><polygon points="383,611 406,576 429,611"/><rect x="427" y="569" width="41" height="181" rx="2"/><ellipse cx="448" cy="569" rx="21" ry="17"/><rect x="473" y="561" width="48" height="189" rx="2"/><ellipse cx="497" cy="561" rx="24" ry="20"/><rect x="519" y="562" width="48" height="188" rx="2"/><rect x="517" y="556" width="52" height="8" rx="2"/><rect x="569" y="621" width="45" height="129" rx="2"/><rect x="567" y="615" width="49" height="8" rx="2"/><rect x="615" y="632" width="33" height="118" rx="2"/><rect x="613" y="626" width="37" height="8" rx="2"/><rect x="654" y="572" width="28" height="178" rx="2"/><rect x="660" y="547" width="16" height="26" rx="2"/><polygon points="657,547 668,527 679,547"/><rect x="681" y="566" width="46" height="184" rx="2"/><polygon points="678,566 704,525 730,566"/><rect x="729" y="578" width="27" height="172" rx="2"/><polygon points="726,578 743,553 760,578"/><rect x="761" y="594" width="51" height="156" rx="2"/><rect x="759" y="588" width="55" height="8" rx="2"/><rect x="812" y="585" width="28" height="165" rx="2"/><polygon points="809,585 826,560 843,585"/><rect x="838" y="584" width="37" height="166" rx="2"/><polygon points="835,584 856,551 878,584"/><rect x="872" y="607" width="49" height="143" rx="2"/><rect x="870" y="601" width="53" height="8" rx="2"/><rect x="925" y="594" width="36" height="156" rx="2"/><rect x="933" y="557" width="20" height="37" rx="2"/><polygon points="930,557 943,531 956,557"/><rect x="962" y="581" width="41" height="169" rx="2"/><rect x="960" y="575" width="45" height="8" rx="2"/><rect x="1004" y="572" width="37" height="178" rx="2"/><polygon points="1001,572 1023,538 1044,572"/><rect x="1041" y="587" width="51" height="163" rx="2"/><rect x="1052" y="565" width="28" height="22" rx="2"/><polygon points="1049,565 1066,528 1083,565"/><rect x="1092" y="626" width="41" height="124" rx="2"/><rect x="1102" y="589" width="23" height="37" rx="2"/><polygon points="1099,589 1113,560 1127,589"/><rect x="1131" y="590" width="42" height="160" rx="2"/><ellipse cx="1152" cy="590" rx="21" ry="18"/><rect x="1173" y="567" width="44" height="183" rx="2"/><polygon points="1170,567 1195,527 1220,567"/><rect x="1215" y="548" width="44" height="202" rx="2"/><polygon points="1212,548 1237,509 1262,548"/><rect x="1259" y="599" width="41" height="151" rx="2"/><polygon points="1256,599 1280,562 1304,599"/><rect x="1300" y="576" width="36" height="174" rx="2"/><polygon points="1297,576 1318,544 1339,576"/><rect x="1336" y="621" width="46" height="129" rx="2"/><rect x="1346" y="581" width="25" height="40" rx="2"/><polygon points="1343,581 1359,548 1374,581"/><rect x="1381" y="558" width="32" height="192" rx="2"/><polygon points="1378,558 1397,529 1416,558"/><rect x="1412" y="566" width="37" height="184" rx="2"/><polygon points="1409,566 1430,532 1452,566"/><rect x="1448" y="554" width="35" height="196" rx="2"/><rect x="1456" y="511" width="19" height="43" rx="2"/><polygon points="1453,511 1466,487 1478,511"/><rect x="1481" y="568" width="35" height="182" rx="2"/><rect x="1479" y="562" width="39" height="8" rx="2"/><rect x="1517" y="610" width="32" height="140" rx="2"/><rect x="1524" y="583" width="18" height="27" rx="2"/><polygon points="1521,583 1533,560 1545,583"/><rect x="1552" y="604" width="48" height="146" rx="2"/><polygon points="1549,604 1576,561 1603,604"/><rect x="1603" y="553" width="43" height="197" rx="2"/><polygon points="1600,553 1625,515 1649,553"/></g><g fill="#8575c4" opacity="0.9"><rect x="-20" y="591" width="47" height="184" rx="2"/><rect x="-22" y="585" width="51" height="8" rx="2"/><rect x="27" y="609" width="35" height="166" rx="2"/><rect x="35" y="587" width="19" height="22" rx="2"/><polygon points="32,587 45,562 58,587"/><rect x="61" y="650" width="47" height="125" rx="2"/><polygon points="58,650 84,608 110,650"/><rect x="106" y="592" width="56" height="183" rx="2"/><rect x="104" y="586" width="60" height="8" rx="2"/><rect x="166" y="628" width="42" height="147" rx="2"/><rect x="175" y="589" width="23" height="39" rx="2"/><polygon points="172,589 187,559 202,589"/><rect x="205" y="640" width="29" height="135" rx="2"/><rect x="203" y="634" width="33" height="8" rx="2"/><rect x="236" y="647" width="51" height="128" rx="2"/><ellipse cx="262" cy="647" rx="26" ry="22"/><rect x="292" y="624" width="44" height="151" rx="2"/><polygon points="289,624 314,584 339,624"/><rect x="336" y="595" width="35" height="180" rx="2"/><rect x="334" y="589" width="39" height="8" rx="2"/><rect x="375" y="580" width="32" height="195" rx="2"/><rect x="373" y="574" width="36" height="8" rx="2"/><rect x="406" y="552" width="42" height="223" rx="2"/><rect x="404" y="546" width="46" height="8" rx="2"/><rect x="448" y="613" width="32" height="162" rx="2"/><rect x="446" y="607" width="36" height="8" rx="2"/><rect x="484" y="614" width="54" height="161" rx="2"/><rect x="482" y="608" width="58" height="8" rx="2"/><rect x="540" y="554" width="37" height="221" rx="2"/><ellipse cx="559" cy="554" rx="18" ry="15"/><rect x="581" y="567" width="47" height="208" rx="2"/><polygon points="578,567 604,525 631,567"/><rect x="629" y="629" width="44" height="146" rx="2"/><rect x="627" y="623" width="48" height="8" rx="2"/><rect x="674" y="567" width="47" height="208" rx="2"/><ellipse cx="697" cy="567" rx="23" ry="20"/><rect x="721" y="637" width="35" height="138" rx="2"/><polygon points="718,637 738,606 759,637"/><rect x="758" y="618" width="46" height="157" rx="2"/><rect x="756" y="612" width="50" height="8" rx="2"/><rect x="801" y="606" width="44" height="169" rx="2"/><rect x="811" y="561" width="24" height="45" rx="2"/><polygon points="808,561 823,530 839,561"/><rect x="850" y="604" width="46" height="171" rx="2"/><rect x="848" y="598" width="50" height="8" rx="2"/><rect x="895" y="540" width="37" height="235" rx="2"/><polygon points="892,540 914,507 935,540"/><rect x="932" y="538" width="38" height="237" rx="2"/><rect x="941" y="509" width="21" height="29" rx="2"/><polygon points="938,509 951,482 965,509"/><rect x="974" y="582" width="28" height="193" rx="2"/><polygon points="971,582 988,556 1005,582"/><rect x="1001" y="587" width="46" height="188" rx="2"/><ellipse cx="1024" cy="587" rx="23" ry="19"/><rect x="1048" y="558" width="39" height="217" rx="2"/><rect x="1057" y="536" width="21" height="23" rx="2"/><polygon points="1054,536 1068,508 1081,536"/><rect x="1090" y="574" width="41" height="201" rx="2"/><ellipse cx="1111" cy="574" rx="20" ry="17"/><rect x="1130" y="548" width="37" height="227" rx="2"/><polygon points="1127,548 1148,514 1170,548"/><rect x="1165" y="575" width="42" height="200" rx="2"/><rect x="1174" y="545" width="23" height="30" rx="2"/><polygon points="1171,545 1186,514 1201,545"/><rect x="1210" y="528" width="57" height="247" rx="2"/><ellipse cx="1239" cy="528" rx="29" ry="24"/><rect x="1266" y="622" width="47" height="153" rx="2"/><polygon points="1263,622 1289,580 1315,622"/><rect x="1314" y="531" width="43" height="244" rx="2"/><polygon points="1311,531 1335,493 1360,531"/><rect x="1358" y="549" width="36" height="226" rx="2"/><rect x="1366" y="523" width="20" height="25" rx="2"/><polygon points="1363,523 1376,498 1389,523"/><rect x="1391" y="614" width="48" height="161" rx="2"/><polygon points="1388,614 1415,570 1442,614"/><rect x="1438" y="553" width="57" height="222" rx="2"/><polygon points="1435,553 1466,502 1497,553"/><rect x="1492" y="555" width="53" height="220" rx="2"/><rect x="1490" y="549" width="57" height="8" rx="2"/><rect x="1544" y="529" width="29" height="246" rx="2"/><rect x="1550" y="489" width="16" height="40" rx="2"/><polygon points="1547,489 1558,468 1570,489"/><rect x="1571" y="601" width="33" height="174" rx="2"/><polygon points="1568,601 1587,572 1607,601"/><rect x="1603" y="568" width="35" height="207" rx="2"/><polygon points="1600,568 1620,537 1641,568"/></g><g fill="#ffe08e" opacity=".9"><rect x="9" y="698" width="4" height="6" rx="1.5"/><rect x="98" y="671" width="4" height="6" rx="1.5"/><rect x="102" y="701" width="4" height="6" rx="1.5"/><rect x="152" y="634" width="4" height="6" rx="1.5"/><rect x="119" y="619" width="4" height="6" rx="1.5"/><rect x="125" y="665" width="4" height="6" rx="1.5"/><rect x="142" y="638" width="4" height="6" rx="1.5"/><rect x="173" y="702" width="4" height="6" rx="1.5"/><rect x="195" y="694" width="4" height="6" rx="1.5"/><rect x="229" y="669" width="4" height="6" rx="1.5"/><rect x="274" y="695" width="4" height="6" rx="1.5"/><rect x="280" y="662" width="4" height="6" rx="1.5"/><rect x="266" y="698" width="4" height="6" rx="1.5"/><rect x="303" y="641" width="4" height="6" rx="1.5"/><rect x="320" y="699" width="4" height="6" rx="1.5"/><rect x="298" y="699" width="4" height="6" rx="1.5"/><rect x="353" y="645" width="4" height="6" rx="1.5"/><rect x="364" y="610" width="4" height="6" rx="1.5"/><rect x="394" y="675" width="4" height="6" rx="1.5"/><rect x="442" y="624" width="4" height="6" rx="1.5"/><rect x="434" y="627" width="4" height="6" rx="1.5"/><rect x="475" y="669" width="4" height="6" rx="1.5"/><rect x="461" y="631" width="4" height="6" rx="1.5"/><rect x="561" y="567" width="4" height="6" rx="1.5"/><rect x="552" y="651" width="4" height="6" rx="1.5"/><rect x="659" y="676" width="4" height="6" rx="1.5"/><rect x="705" y="582" width="4" height="6" rx="1.5"/><rect x="695" y="650" width="4" height="6" rx="1.5"/><rect x="704" y="648" width="4" height="6" rx="1.5"/><rect x="734" y="656" width="4" height="6" rx="1.5"/><rect x="727" y="667" width="4" height="6" rx="1.5"/><rect x="763" y="652" width="4" height="6" rx="1.5"/><rect x="828" y="643" width="4" height="6" rx="1.5"/><rect x="888" y="641" width="4" height="6" rx="1.5"/><rect x="907" y="679" width="4" height="6" rx="1.5"/><rect x="996" y="661" width="4" height="6" rx="1.5"/><rect x="1028" y="658" width="4" height="6" rx="1.5"/><rect x="1034" y="623" width="4" height="6" rx="1.5"/><rect x="1019" y="622" width="4" height="6" rx="1.5"/><rect x="1079" y="629" width="4" height="6" rx="1.5"/><rect x="1157" y="639" width="4" height="6" rx="1.5"/><rect x="1195" y="644" width="4" height="6" rx="1.5"/><rect x="1217" y="651" width="4" height="6" rx="1.5"/><rect x="1222" y="621" width="4" height="6" rx="1.5"/><rect x="1284" y="637" width="4" height="6" rx="1.5"/><rect x="1275" y="650" width="4" height="6" rx="1.5"/><rect x="1321" y="631" width="4" height="6" rx="1.5"/><rect x="1337" y="621" width="4" height="6" rx="1.5"/><rect x="1398" y="655" width="4" height="6" rx="1.5"/><rect x="1459" y="589" width="4" height="6" rx="1.5"/><rect x="1471" y="600" width="4" height="6" rx="1.5"/><rect x="1516" y="649" width="4" height="6" rx="1.5"/><rect x="1514" y="576" width="4" height="6" rx="1.5"/><rect x="1561" y="593" width="4" height="6" rx="1.5"/><rect x="1585" y="656" width="4" height="6" rx="1.5"/><rect x="1582" y="627" width="4" height="6" rx="1.5"/><rect x="1625" y="634" width="4" height="6" rx="1.5"/></g><g fill="#6a5aab"><rect x="360" y="470" width="150" height="260" rx="4"/><rect x="340" y="430" width="44" height="300" rx="3"/><rect x="486" y="440" width="44" height="290" rx="3"/><polygon points="334,430 362,360 390,430"/><polygon points="480,440 508,370 536,440"/><rect x="410" y="400" width="52" height="80" rx="3"/><polygon points="404,400 436,330 468,400"/></g><g fill="#ffe08e" opacity=".95"><rect x="352" y="470" width="6" height="10" rx="2"/><rect x="498" y="480" width="6" height="10" rx="2"/><rect x="430" y="430" width="7" height="12" rx="3"/><rect x="400" y="540" width="6" height="10" rx="2"/><rect x="450" y="560" width="6" height="10" rx="2"/><rect x="420" y="620" width="6" height="10" rx="2"/></g><g fill="#5f509c" opacity="1"><rect x="-20" y="638" width="45" height="182" rx="2"/><rect x="-22" y="632" width="49" height="8" rx="2"/><rect x="23" y="624" width="58" height="196" rx="2"/><polygon points="20,624 52,572 84,624"/><rect x="81" y="643" width="59" height="177" rx="2"/><ellipse cx="110" cy="643" rx="29" ry="25"/><rect x="143" y="607" width="44" height="213" rx="2"/><rect x="153" y="562" width="24" height="45" rx="2"/><polygon points="150,562 165,531 180,562"/><rect x="190" y="690" width="39" height="130" rx="2"/><polygon points="187,690 209,655 232,690"/><rect x="232" y="638" width="36" height="182" rx="2"/><rect x="240" y="612" width="20" height="27" rx="2"/><polygon points="237,612 250,586 263,612"/><rect x="268" y="612" width="63" height="208" rx="2"/><polygon points="265,612 299,555 334,612"/><rect x="328" y="636" width="33" height="184" rx="2"/><polygon points="325,636 345,606 364,636"/><rect x="365" y="683" width="36" height="137" rx="2"/><rect x="363" y="677" width="40" height="8" rx="2"/><rect x="406" y="634" width="60" height="186" rx="2"/><rect x="419" y="609" width="33" height="24" rx="2"/><polygon points="416,609 436,566 455,609"/><rect x="467" y="632" width="59" height="188" rx="2"/><polygon points="464,632 497,579 529,632"/><rect x="531" y="624" width="52" height="196" rx="2"/><rect x="543" y="599" width="29" height="25" rx="2"/><polygon points="540,599 557,561 575,599"/><rect x="583" y="692" width="64" height="128" rx="2"/><rect x="598" y="652" width="35" height="40" rx="2"/><polygon points="595,652 615,606 636,652"/><rect x="649" y="658" width="51" height="162" rx="2"/><rect x="660" y="621" width="28" height="37" rx="2"/><polygon points="657,621 674,585 691,621"/><rect x="704" y="617" width="33" height="203" rx="2"/><polygon points="701,617 720,588 739,617"/><rect x="741" y="699" width="39" height="121" rx="2"/><polygon points="738,699 760,664 783,699"/><rect x="784" y="627" width="41" height="193" rx="2"/><polygon points="781,627 804,590 828,627"/><rect x="824" y="645" width="35" height="175" rx="2"/><rect x="822" y="639" width="39" height="8" rx="2"/><rect x="858" y="654" width="37" height="166" rx="2"/><ellipse cx="877" cy="654" rx="19" ry="16"/><rect x="893" y="695" width="60" height="125" rx="2"/><ellipse cx="923" cy="695" rx="30" ry="25"/><rect x="953" y="628" width="51" height="192" rx="2"/><rect x="951" y="622" width="55" height="8" rx="2"/><rect x="1004" y="623" width="42" height="197" rx="2"/><rect x="1013" y="587" width="23" height="37" rx="2"/><polygon points="1010,587 1024,557 1039,587"/><rect x="1048" y="650" width="34" height="170" rx="2"/><ellipse cx="1065" cy="650" rx="17" ry="14"/><rect x="1083" y="677" width="52" height="143" rx="2"/><ellipse cx="1109" cy="677" rx="26" ry="22"/><rect x="1135" y="606" width="61" height="214" rx="2"/><polygon points="1132,606 1165,551 1199,606"/><rect x="1194" y="643" width="35" height="177" rx="2"/><ellipse cx="1211" cy="643" rx="18" ry="15"/><rect x="1228" y="668" width="48" height="152" rx="2"/><ellipse cx="1252" cy="668" rx="24" ry="20"/><rect x="1280" y="642" width="63" height="178" rx="2"/><rect x="1294" y="616" width="35" height="27" rx="2"/><polygon points="1291,616 1311,571 1331,616"/><rect x="1344" y="595" width="44" height="225" rx="2"/><rect x="1342" y="589" width="48" height="8" rx="2"/><rect x="1390" y="686" width="61" height="134" rx="2"/><ellipse cx="1420" cy="686" rx="31" ry="26"/><rect x="1450" y="652" width="48" height="168" rx="2"/><polygon points="1447,652 1474,609 1501,652"/><rect x="1502" y="619" width="38" height="201" rx="2"/><rect x="1500" y="613" width="42" height="8" rx="2"/><rect x="1544" y="674" width="35" height="146" rx="2"/><ellipse cx="1561" cy="674" rx="17" ry="15"/><rect x="1578" y="698" width="53" height="122" rx="2"/><polygon points="1575,698 1605,650 1635,698"/></g><g fill="#ffe08e" opacity=".9"><rect x="13" y="660" width="4" height="6" rx="1.5"/><rect x="57" y="654" width="4" height="6" rx="1.5"/><rect x="53" y="643" width="4" height="6" rx="1.5"/><rect x="40" y="639" width="4" height="6" rx="1.5"/><rect x="110" y="721" width="4" height="6" rx="1.5"/><rect x="127" y="725" width="4" height="6" rx="1.5"/><rect x="97" y="684" width="4" height="6" rx="1.5"/><rect x="176" y="619" width="4" height="6" rx="1.5"/><rect x="223" y="742" width="4" height="6" rx="1.5"/><rect x="202" y="708" width="4" height="6" rx="1.5"/><rect x="240" y="694" width="4" height="6" rx="1.5"/><rect x="319" y="651" width="4" height="6" rx="1.5"/><rect x="318" y="707" width="4" height="6" rx="1.5"/><rect x="325" y="651" width="4" height="6" rx="1.5"/><rect x="313" y="667" width="4" height="6" rx="1.5"/><rect x="347" y="687" width="4" height="6" rx="1.5"/><rect x="392" y="710" width="4" height="6" rx="1.5"/><rect x="390" y="750" width="4" height="6" rx="1.5"/><rect x="413" y="750" width="4" height="6" rx="1.5"/><rect x="441" y="677" width="4" height="6" rx="1.5"/><rect x="447" y="653" width="4" height="6" rx="1.5"/><rect x="517" y="667" width="4" height="6" rx="1.5"/><rect x="486" y="693" width="4" height="6" rx="1.5"/><rect x="566" y="750" width="4" height="6" rx="1.5"/><rect x="631" y="750" width="4" height="6" rx="1.5"/><rect x="690" y="731" width="4" height="6" rx="1.5"/><rect x="684" y="719" width="4" height="6" rx="1.5"/><rect x="722" y="689" width="4" height="6" rx="1.5"/><rect x="765" y="720" width="4" height="6" rx="1.5"/><rect x="772" y="739" width="4" height="6" rx="1.5"/><rect x="836" y="674" width="4" height="6" rx="1.5"/><rect x="890" y="706" width="4" height="6" rx="1.5"/><rect x="899" y="714" width="4" height="6" rx="1.5"/><rect x="899" y="746" width="4" height="6" rx="1.5"/><rect x="998" y="718" width="4" height="6" rx="1.5"/><rect x="978" y="660" width="4" height="6" rx="1.5"/><rect x="977" y="721" width="4" height="6" rx="1.5"/><rect x="1179" y="684" width="4" height="6" rx="1.5"/><rect x="1211" y="749" width="4" height="6" rx="1.5"/><rect x="1254" y="703" width="4" height="6" rx="1.5"/><rect x="1265" y="747" width="4" height="6" rx="1.5"/><rect x="1286" y="751" width="4" height="6" rx="1.5"/><rect x="1310" y="723" width="4" height="6" rx="1.5"/><rect x="1358" y="676" width="4" height="6" rx="1.5"/><rect x="1365" y="653" width="4" height="6" rx="1.5"/><rect x="1396" y="709" width="4" height="6" rx="1.5"/><rect x="1430" y="716" width="4" height="6" rx="1.5"/><rect x="1401" y="726" width="4" height="6" rx="1.5"/><rect x="1471" y="712" width="4" height="6" rx="1.5"/><rect x="1532" y="670" width="4" height="6" rx="1.5"/><rect x="1559" y="740" width="4" height="6" rx="1.5"/><rect x="1605" y="740" width="4" height="6" rx="1.5"/></g><rect x="0" y="745" width="1600" height="155" fill="url(#sea)"/><rect x="0" y="738" width="1600" height="14" fill="#5f509c"/><rect x="264" y="853" width="97" height="3" rx="1.5" fill="#fff" opacity="0.19"/><rect x="346" y="865" width="113" height="3" rx="1.5" fill="#fff" opacity="0.19"/><rect x="808" y="798" width="40" height="3" rx="1.5" fill="#fff" opacity="0.17"/><rect x="937" y="778" width="111" height="3" rx="1.5" fill="#fff" opacity="0.14"/><rect x="372" y="775" width="130" height="3" rx="1.5" fill="#fff" opacity="0.23"/><rect x="1400" y="844" width="43" height="3" rx="1.5" fill="#fff" opacity="0.16"/><rect x="796" y="784" width="126" height="3" rx="1.5" fill="#fff" opacity="0.17"/><rect x="248" y="868" width="51" height="3" rx="1.5" fill="#fff" opacity="0.27"/><rect x="725" y="836" width="71" height="3" rx="1.5" fill="#fff" opacity="0.19"/><rect x="299" y="774" width="118" height="3" rx="1.5" fill="#fff" opacity="0.14"/><rect x="1248" y="795" width="127" height="3" rx="1.5" fill="#fff" opacity="0.26"/><rect x="1208" y="862" width="92" height="3" rx="1.5" fill="#fff" opacity="0.23"/><rect x="196" y="827" width="114" height="3" rx="1.5" fill="#fff" opacity="0.14"/><rect x="1477" y="877" width="77" height="3" rx="1.5" fill="#fff" opacity="0.17"/><rect x="722" y="816" width="130" height="3" rx="1.5" fill="#fff" opacity="0.17"/><rect x="43" y="781" width="105" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="794" y="829" width="90" height="3" rx="1.5" fill="#fff" opacity="0.23"/><rect x="355" y="843" width="90" height="3" rx="1.5" fill="#fff" opacity="0.21"/><rect x="289" y="790" width="71" height="3" rx="1.5" fill="#fff" opacity="0.27"/><rect x="555" y="842" width="68" height="3" rx="1.5" fill="#fff" opacity="0.12"/><rect x="105" y="868" width="110" height="3" rx="1.5" fill="#fff" opacity="0.17"/><rect x="1093" y="851" width="121" height="3" rx="1.5" fill="#fff" opacity="0.27"/><rect x="651" y="889" width="127" height="3" rx="1.5" fill="#fff" opacity="0.21"/><rect x="1413" y="829" width="74" height="3" rx="1.5" fill="#fff" opacity="0.14"/><rect x="1402" y="789" width="46" height="3" rx="1.5" fill="#fff" opacity="0.24"/><rect x="1238" y="828" width="115" height="3" rx="1.5" fill="#fff" opacity="0.11"/><rect x="413" y="805" width="78" height="3" rx="1.5" fill="#fff" opacity="0.13"/><rect x="111" y="811" width="121" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="1193" y="827" width="63" height="3" rx="1.5" fill="#fff" opacity="0.27"/><rect x="841" y="857" width="43" height="3" rx="1.5" fill="#fff" opacity="0.14"/><rect x="1341" y="865" width="119" height="3" rx="1.5" fill="#fff" opacity="0.21"/><rect x="682" y="840" width="116" height="3" rx="1.5" fill="#fff" opacity="0.16"/><rect x="855" y="803" width="109" height="3" rx="1.5" fill="#fff" opacity="0.10"/><rect x="1096" y="884" width="42" height="3" rx="1.5" fill="#fff" opacity="0.21"/><rect x="1000" y="150" width="0" height="0"/><g transform="translate(250 800) scale(1.1)"><path d="M-34 0 H34 L24 16 H-24Z" fill="#5b4d96"/><rect x="-2" y="-62" width="4" height="62" fill="#5b4d96"/><polygon points="4,-60 4,-8 38,-8" fill="#fff1f6"/><polygon points="-4,-52 -4,-8 -28,-8" fill="#fff1f6" opacity=".8"/></g><g transform="translate(780 835) scale(0.9)"><path d="M-34 0 H34 L24 16 H-24Z" fill="#6a5aab"/><rect x="-2" y="-62" width="4" height="62" fill="#6a5aab"/><polygon points="4,-60 4,-8 38,-8" fill="#ffe9d6"/><polygon points="-4,-52 -4,-8 -28,-8" fill="#ffe9d6" opacity=".8"/></g><g transform="translate(1330 806) scale(1.0)"><path d="M-34 0 H34 L24 16 H-24Z" fill="#5b4d96"/><rect x="-2" y="-62" width="4" height="62" fill="#5b4d96"/><polygon points="4,-60 4,-8 38,-8" fill="#fff1f6"/><polygon points="-4,-52 -4,-8 -28,-8" fill="#fff1f6" opacity=".8"/></g><g transform="translate(1010 775) scale(0.6)"><path d="M-34 0 H34 L24 16 H-24Z" fill="#6a5aab"/><rect x="-2" y="-62" width="4" height="62" fill="#6a5aab"/><polygon points="4,-60 4,-8 38,-8" fill="#f9e7ff"/><polygon points="-4,-52 -4,-8 -28,-8" fill="#f9e7ff" opacity=".8"/></g><g transform="translate(1508 812) scale(1.35)"><path d="M-34 0 H34 L24 16 H-24Z" fill="#5b4d96"/><rect x="-2" y="-62" width="4" height="62" fill="#5b4d96"/><polygon points="4,-60 4,-8 38,-8" fill="#fff1f6"/><polygon points="-4,-52 -4,-8 -28,-8" fill="#fff1f6" opacity=".85"/><rect x="-36" y="22" width="72" height="3" rx="1.5" fill="#fff" opacity=".25"/><rect x="-22" y="30" width="44" height="3" rx="1.5" fill="#fff" opacity=".18"/></g></svg><i class="moon"></i></div>
+</defs><rect width="1600" height="900" fill="url(#sky)"/><circle cx="518" cy="58" r="1" fill="#fff" opacity="0.39"/><circle cx="857" cy="127" r="1" fill="#fff" opacity="0.85"/><circle cx="344" cy="38" r="2" fill="#fff" opacity="0.39"/><circle cx="145" cy="146" r="1" fill="#fff" opacity="0.87"/><circle cx="1009" cy="197" r="1" fill="#fff" opacity="0.67"/><circle cx="635" cy="322" r="1" fill="#fff" opacity="0.66"/><circle cx="213" cy="144" r="1" fill="#fff" opacity="0.66"/><circle cx="896" cy="228" r="1" fill="#fff" opacity="0.67"/><circle cx="1022" cy="129" r="1" fill="#fff" opacity="0.66"/><circle cx="990" cy="169" r="2" fill="#fff" opacity="0.78"/><circle cx="745" cy="306" r="1.6" fill="#fff" opacity="0.51"/><circle cx="1271" cy="234" r="1.2" fill="#fff" opacity="0.40"/><circle cx="480" cy="168" r="1.6" fill="#fff" opacity="0.75"/><circle cx="461" cy="324" r="1" fill="#fff" opacity="0.63"/><circle cx="264" cy="119" r="2" fill="#fff" opacity="0.58"/><circle cx="1539" cy="35" r="1.6" fill="#fff" opacity="0.54"/><circle cx="560" cy="169" r="2" fill="#fff" opacity="0.39"/><circle cx="150" cy="96" r="1" fill="#fff" opacity="0.38"/><circle cx="1122" cy="217" r="2" fill="#fff" opacity="0.51"/><circle cx="617" cy="224" r="1" fill="#fff" opacity="0.87"/><circle cx="569" cy="205" r="2" fill="#fff" opacity="0.38"/><circle cx="1229" cy="51" r="1.2" fill="#fff" opacity="0.57"/><circle cx="1467" cy="169" r="1.2" fill="#fff" opacity="0.60"/><circle cx="879" cy="293" r="2" fill="#fff" opacity="0.83"/><circle cx="445" cy="143" r="1.6" fill="#fff" opacity="0.73"/><circle cx="609" cy="84" r="1" fill="#fff" opacity="0.45"/><circle cx="371" cy="85" r="2" fill="#fff" opacity="0.81"/><circle cx="292" cy="100" r="1.2" fill="#fff" opacity="0.58"/><circle cx="591" cy="191" r="1.2" fill="#fff" opacity="0.73"/><circle cx="825" cy="208" r="1" fill="#fff" opacity="0.60"/><circle cx="1394" cy="315" r="2" fill="#fff" opacity="0.57"/><circle cx="631" cy="164" r="2" fill="#fff" opacity="0.38"/><circle cx="108" cy="77" r="1.2" fill="#fff" opacity="0.41"/><circle cx="961" cy="43" r="1.2" fill="#fff" opacity="0.65"/><circle cx="1518" cy="206" r="1" fill="#fff" opacity="0.83"/><circle cx="983" cy="58" r="1.6" fill="#fff" opacity="0.88"/><circle cx="964" cy="162" r="1" fill="#fff" opacity="0.82"/><circle cx="1589" cy="159" r="2" fill="#fff" opacity="0.52"/><circle cx="231" cy="250" r="1.6" fill="#fff" opacity="0.61"/><circle cx="1107" cy="175" r="1.2" fill="#fff" opacity="0.87"/><g opacity=".38" fill="#fff"><ellipse cx="300" cy="190" rx="90" ry="20"/><ellipse cx="340" cy="176" rx="50" ry="18"/><ellipse cx="254" cy="182" rx="40" ry="14"/></g><g opacity=".38" fill="#fff"><ellipse cx="760" cy="120" rx="72" ry="16"/><ellipse cx="792" cy="109" rx="40" ry="14"/><ellipse cx="723" cy="114" rx="32" ry="11"/></g><g opacity=".38" fill="#fff"><ellipse cx="980" cy="300" rx="99" ry="22"/><ellipse cx="1024" cy="285" rx="55" ry="20"/><ellipse cx="929" cy="291" rx="44" ry="15"/></g><g opacity=".38" fill="#fff"><ellipse cx="1450" cy="330" rx="81" ry="18"/><ellipse cx="1486" cy="317" rx="45" ry="16"/><ellipse cx="1409" cy="323" rx="36" ry="13"/></g><g opacity=".38" fill="#fff"><ellipse cx="120" cy="360" rx="72" ry="16"/><ellipse cx="152" cy="349" rx="40" ry="14"/><ellipse cx="83" cy="354" rx="32" ry="11"/></g><path d="M380 640 L700 380 L820 450 L1010 250 L1160 400 L1300 330 L1600 560 L1600 700 L380 700Z" fill="#b6a8e6" opacity=".55"/><path d="M560 660 L880 300 L1000 380 L1120 270 L1420 600 L1420 700 L560 700Z" fill="#9d8fd6" opacity=".6"/><path d="M880 300 L930 345 L900 350 L880 335 L850 352 L836 340Z" fill="#fff" opacity=".5"/><path d="M1120 270 L1160 310 L1135 314 L1120 300 L1100 316 L1086 304Z" fill="#fff" opacity=".45"/><g fill="#a393d6" opacity="0.75"><rect x="-20" y="606" width="32" height="144" rx="2"/><polygon points="-23,606 -4,577 15,606"/><rect x="14" y="644" width="42" height="106" rx="2"/><polygon points="11,644 35,606 59,644"/><rect x="60" y="630" width="33" height="120" rx="2"/><rect x="58" y="624" width="37" height="8" rx="2"/><rect x="93" y="610" width="48" height="140" rx="2"/><ellipse cx="117" cy="610" rx="24" ry="20"/><rect x="139" y="577" width="43" height="173" rx="2"/><rect x="149" y="538" width="23" height="40" rx="2"/><polygon points="146,538 161,507 175,538"/><rect x="184" y="585" width="28" height="165" rx="2"/><rect x="191" y="556" width="15" height="29" rx="2"/><polygon points="188,556 198,536 209,556"/><rect x="209" y="608" width="49" height="142" rx="2"/><ellipse cx="233" cy="608" rx="24" ry="20"/><rect x="262" y="571" width="45" height="179" rx="2"/><rect x="272" y="529" width="25" height="41" rx="2"/><polygon points="269,529 284,498 299,529"/><rect x="307" y="573" width="50" height="177" rx="2"/><polygon points="304,573 332,528 360,573"/><rect x="355" y="565" width="32" height="185" rx="2"/><rect x="362" y="528" width="17" height="37" rx="2"/><polygon points="359,528 371,506 383,528"/><rect x="386" y="611" width="39" height="139" rx="2"/><polygon points="383,611 406,576 429,611"/><rect x="427" y="569" width="41" height="181" rx="2"/><ellipse cx="448" cy="569" rx="21" ry="17"/><rect x="473" y="561" width="48" height="189" rx="2"/><ellipse cx="497" cy="561" rx="24" ry="20"/><rect x="519" y="562" width="48" height="188" rx="2"/><rect x="517" y="556" width="52" height="8" rx="2"/><rect x="569" y="621" width="45" height="129" rx="2"/><rect x="567" y="615" width="49" height="8" rx="2"/><rect x="615" y="632" width="33" height="118" rx="2"/><rect x="613" y="626" width="37" height="8" rx="2"/><rect x="654" y="572" width="28" height="178" rx="2"/><rect x="660" y="547" width="16" height="26" rx="2"/><polygon points="657,547 668,527 679,547"/><rect x="681" y="566" width="46" height="184" rx="2"/><polygon points="678,566 704,525 730,566"/><rect x="729" y="578" width="27" height="172" rx="2"/><polygon points="726,578 743,553 760,578"/><rect x="761" y="594" width="51" height="156" rx="2"/><rect x="759" y="588" width="55" height="8" rx="2"/><rect x="812" y="585" width="28" height="165" rx="2"/><polygon points="809,585 826,560 843,585"/><rect x="838" y="584" width="37" height="166" rx="2"/><polygon points="835,584 856,551 878,584"/><rect x="872" y="607" width="49" height="143" rx="2"/><rect x="870" y="601" width="53" height="8" rx="2"/><rect x="925" y="594" width="36" height="156" rx="2"/><rect x="933" y="557" width="20" height="37" rx="2"/><polygon points="930,557 943,531 956,557"/><rect x="962" y="581" width="41" height="169" rx="2"/><rect x="960" y="575" width="45" height="8" rx="2"/><rect x="1004" y="572" width="37" height="178" rx="2"/><polygon points="1001,572 1023,538 1044,572"/><rect x="1041" y="587" width="51" height="163" rx="2"/><rect x="1052" y="565" width="28" height="22" rx="2"/><polygon points="1049,565 1066,528 1083,565"/><rect x="1092" y="626" width="41" height="124" rx="2"/><rect x="1102" y="589" width="23" height="37" rx="2"/><polygon points="1099,589 1113,560 1127,589"/><rect x="1131" y="590" width="42" height="160" rx="2"/><ellipse cx="1152" cy="590" rx="21" ry="18"/><rect x="1173" y="567" width="44" height="183" rx="2"/><polygon points="1170,567 1195,527 1220,567"/><rect x="1215" y="548" width="44" height="202" rx="2"/><polygon points="1212,548 1237,509 1262,548"/><rect x="1259" y="599" width="41" height="151" rx="2"/><polygon points="1256,599 1280,562 1304,599"/><rect x="1300" y="576" width="36" height="174" rx="2"/><polygon points="1297,576 1318,544 1339,576"/><rect x="1336" y="621" width="46" height="129" rx="2"/><rect x="1346" y="581" width="25" height="40" rx="2"/><polygon points="1343,581 1359,548 1374,581"/><rect x="1381" y="558" width="32" height="192" rx="2"/><polygon points="1378,558 1397,529 1416,558"/><rect x="1412" y="566" width="37" height="184" rx="2"/><polygon points="1409,566 1430,532 1452,566"/><rect x="1448" y="554" width="35" height="196" rx="2"/><rect x="1456" y="511" width="19" height="43" rx="2"/><polygon points="1453,511 1466,487 1478,511"/><rect x="1481" y="568" width="35" height="182" rx="2"/><rect x="1479" y="562" width="39" height="8" rx="2"/><rect x="1517" y="610" width="32" height="140" rx="2"/><rect x="1524" y="583" width="18" height="27" rx="2"/><polygon points="1521,583 1533,560 1545,583"/><rect x="1552" y="604" width="48" height="146" rx="2"/><polygon points="1549,604 1576,561 1603,604"/><rect x="1603" y="553" width="43" height="197" rx="2"/><polygon points="1600,553 1625,515 1649,553"/></g><g fill="#8575c4" opacity="0.9"><rect x="-20" y="591" width="47" height="184" rx="2"/><rect x="-22" y="585" width="51" height="8" rx="2"/><rect x="27" y="609" width="35" height="166" rx="2"/><rect x="35" y="587" width="19" height="22" rx="2"/><polygon points="32,587 45,562 58,587"/><rect x="61" y="650" width="47" height="125" rx="2"/><polygon points="58,650 84,608 110,650"/><rect x="106" y="592" width="56" height="183" rx="2"/><rect x="104" y="586" width="60" height="8" rx="2"/><rect x="166" y="628" width="42" height="147" rx="2"/><rect x="175" y="589" width="23" height="39" rx="2"/><polygon points="172,589 187,559 202,589"/><rect x="205" y="640" width="29" height="135" rx="2"/><rect x="203" y="634" width="33" height="8" rx="2"/><rect x="236" y="647" width="51" height="128" rx="2"/><ellipse cx="262" cy="647" rx="26" ry="22"/><rect x="292" y="624" width="44" height="151" rx="2"/><polygon points="289,624 314,584 339,624"/><rect x="336" y="595" width="35" height="180" rx="2"/><rect x="334" y="589" width="39" height="8" rx="2"/><rect x="375" y="580" width="32" height="195" rx="2"/><rect x="373" y="574" width="36" height="8" rx="2"/><rect x="406" y="552" width="42" height="223" rx="2"/><rect x="404" y="546" width="46" height="8" rx="2"/><rect x="448" y="613" width="32" height="162" rx="2"/><rect x="446" y="607" width="36" height="8" rx="2"/><rect x="484" y="614" width="54" height="161" rx="2"/><rect x="482" y="608" width="58" height="8" rx="2"/><rect x="540" y="554" width="37" height="221" rx="2"/><ellipse cx="559" cy="554" rx="18" ry="15"/><rect x="581" y="567" width="47" height="208" rx="2"/><polygon points="578,567 604,525 631,567"/><rect x="629" y="629" width="44" height="146" rx="2"/><rect x="627" y="623" width="48" height="8" rx="2"/><rect x="674" y="567" width="47" height="208" rx="2"/><ellipse cx="697" cy="567" rx="23" ry="20"/><rect x="721" y="637" width="35" height="138" rx="2"/><polygon points="718,637 738,606 759,637"/><rect x="758" y="618" width="46" height="157" rx="2"/><rect x="756" y="612" width="50" height="8" rx="2"/><rect x="801" y="606" width="44" height="169" rx="2"/><rect x="811" y="561" width="24" height="45" rx="2"/><polygon points="808,561 823,530 839,561"/><rect x="850" y="604" width="46" height="171" rx="2"/><rect x="848" y="598" width="50" height="8" rx="2"/><rect x="895" y="540" width="37" height="235" rx="2"/><polygon points="892,540 914,507 935,540"/><rect x="932" y="538" width="38" height="237" rx="2"/><rect x="941" y="509" width="21" height="29" rx="2"/><polygon points="938,509 951,482 965,509"/><rect x="974" y="582" width="28" height="193" rx="2"/><polygon points="971,582 988,556 1005,582"/><rect x="1001" y="587" width="46" height="188" rx="2"/><ellipse cx="1024" cy="587" rx="23" ry="19"/><rect x="1048" y="558" width="39" height="217" rx="2"/><rect x="1057" y="536" width="21" height="23" rx="2"/><polygon points="1054,536 1068,508 1081,536"/><rect x="1090" y="574" width="41" height="201" rx="2"/><ellipse cx="1111" cy="574" rx="20" ry="17"/><rect x="1130" y="548" width="37" height="227" rx="2"/><polygon points="1127,548 1148,514 1170,548"/><rect x="1165" y="575" width="42" height="200" rx="2"/><rect x="1174" y="545" width="23" height="30" rx="2"/><polygon points="1171,545 1186,514 1201,545"/><rect x="1210" y="528" width="57" height="247" rx="2"/><ellipse cx="1239" cy="528" rx="29" ry="24"/><rect x="1266" y="622" width="47" height="153" rx="2"/><polygon points="1263,622 1289,580 1315,622"/><rect x="1314" y="531" width="43" height="244" rx="2"/><polygon points="1311,531 1335,493 1360,531"/><rect x="1358" y="549" width="36" height="226" rx="2"/><rect x="1366" y="523" width="20" height="25" rx="2"/><polygon points="1363,523 1376,498 1389,523"/><rect x="1391" y="614" width="48" height="161" rx="2"/><polygon points="1388,614 1415,570 1442,614"/><rect x="1438" y="553" width="57" height="222" rx="2"/><polygon points="1435,553 1466,502 1497,553"/><rect x="1492" y="555" width="53" height="220" rx="2"/><rect x="1490" y="549" width="57" height="8" rx="2"/><rect x="1544" y="529" width="29" height="246" rx="2"/><rect x="1550" y="489" width="16" height="40" rx="2"/><polygon points="1547,489 1558,468 1570,489"/><rect x="1571" y="601" width="33" height="174" rx="2"/><polygon points="1568,601 1587,572 1607,601"/><rect x="1603" y="568" width="35" height="207" rx="2"/><polygon points="1600,568 1620,537 1641,568"/></g><g fill="#ffe08e" opacity=".9"><rect x="9" y="698" width="4" height="6" rx="1.5"/><rect x="98" y="671" width="4" height="6" rx="1.5"/><rect x="102" y="701" width="4" height="6" rx="1.5"/><rect x="152" y="634" width="4" height="6" rx="1.5"/><rect x="119" y="619" width="4" height="6" rx="1.5"/><rect x="125" y="665" width="4" height="6" rx="1.5"/><rect x="142" y="638" width="4" height="6" rx="1.5"/><rect x="173" y="702" width="4" height="6" rx="1.5"/><rect x="195" y="694" width="4" height="6" rx="1.5"/><rect x="229" y="669" width="4" height="6" rx="1.5"/><rect x="274" y="695" width="4" height="6" rx="1.5"/><rect x="280" y="662" width="4" height="6" rx="1.5"/><rect x="266" y="698" width="4" height="6" rx="1.5"/><rect x="303" y="641" width="4" height="6" rx="1.5"/><rect x="320" y="699" width="4" height="6" rx="1.5"/><rect x="298" y="699" width="4" height="6" rx="1.5"/><rect x="353" y="645" width="4" height="6" rx="1.5"/><rect x="364" y="610" width="4" height="6" rx="1.5"/><rect x="394" y="675" width="4" height="6" rx="1.5"/><rect x="442" y="624" width="4" height="6" rx="1.5"/><rect x="434" y="627" width="4" height="6" rx="1.5"/><rect x="475" y="669" width="4" height="6" rx="1.5"/><rect x="461" y="631" width="4" height="6" rx="1.5"/><rect x="561" y="567" width="4" height="6" rx="1.5"/><rect x="552" y="651" width="4" height="6" rx="1.5"/><rect x="659" y="676" width="4" height="6" rx="1.5"/><rect x="705" y="582" width="4" height="6" rx="1.5"/><rect x="695" y="650" width="4" height="6" rx="1.5"/><rect x="704" y="648" width="4" height="6" rx="1.5"/><rect x="734" y="656" width="4" height="6" rx="1.5"/><rect x="727" y="667" width="4" height="6" rx="1.5"/><rect x="763" y="652" width="4" height="6" rx="1.5"/><rect x="828" y="643" width="4" height="6" rx="1.5"/><rect x="888" y="641" width="4" height="6" rx="1.5"/><rect x="907" y="679" width="4" height="6" rx="1.5"/><rect x="996" y="661" width="4" height="6" rx="1.5"/><rect x="1028" y="658" width="4" height="6" rx="1.5"/><rect x="1034" y="623" width="4" height="6" rx="1.5"/><rect x="1019" y="622" width="4" height="6" rx="1.5"/><rect x="1079" y="629" width="4" height="6" rx="1.5"/><rect x="1157" y="639" width="4" height="6" rx="1.5"/><rect x="1195" y="644" width="4" height="6" rx="1.5"/><rect x="1217" y="651" width="4" height="6" rx="1.5"/><rect x="1222" y="621" width="4" height="6" rx="1.5"/><rect x="1284" y="637" width="4" height="6" rx="1.5"/><rect x="1275" y="650" width="4" height="6" rx="1.5"/><rect x="1321" y="631" width="4" height="6" rx="1.5"/><rect x="1337" y="621" width="4" height="6" rx="1.5"/><rect x="1398" y="655" width="4" height="6" rx="1.5"/><rect x="1459" y="589" width="4" height="6" rx="1.5"/><rect x="1471" y="600" width="4" height="6" rx="1.5"/><rect x="1516" y="649" width="4" height="6" rx="1.5"/><rect x="1514" y="576" width="4" height="6" rx="1.5"/><rect x="1561" y="593" width="4" height="6" rx="1.5"/><rect x="1585" y="656" width="4" height="6" rx="1.5"/><rect x="1582" y="627" width="4" height="6" rx="1.5"/><rect x="1625" y="634" width="4" height="6" rx="1.5"/></g><g fill="#6a5aab"><rect x="360" y="470" width="150" height="260" rx="4"/><rect x="340" y="430" width="44" height="300" rx="3"/><rect x="486" y="440" width="44" height="290" rx="3"/><polygon points="334,430 362,360 390,430"/><polygon points="480,440 508,370 536,440"/><rect x="410" y="400" width="52" height="80" rx="3"/><polygon points="404,400 436,330 468,400"/></g><g fill="#ffe08e" opacity=".95"><rect x="352" y="470" width="6" height="10" rx="2"/><rect x="498" y="480" width="6" height="10" rx="2"/><rect x="430" y="430" width="7" height="12" rx="3"/><rect x="400" y="540" width="6" height="10" rx="2"/><rect x="450" y="560" width="6" height="10" rx="2"/><rect x="420" y="620" width="6" height="10" rx="2"/></g><g fill="#5f509c" opacity="1"><rect x="-20" y="638" width="45" height="182" rx="2"/><rect x="-22" y="632" width="49" height="8" rx="2"/><rect x="23" y="624" width="58" height="196" rx="2"/><polygon points="20,624 52,572 84,624"/><rect x="81" y="643" width="59" height="177" rx="2"/><ellipse cx="110" cy="643" rx="29" ry="25"/><rect x="143" y="607" width="44" height="213" rx="2"/><rect x="153" y="562" width="24" height="45" rx="2"/><polygon points="150,562 165,531 180,562"/><rect x="190" y="690" width="39" height="130" rx="2"/><polygon points="187,690 209,655 232,690"/><rect x="232" y="638" width="36" height="182" rx="2"/><rect x="240" y="612" width="20" height="27" rx="2"/><polygon points="237,612 250,586 263,612"/><rect x="268" y="612" width="63" height="208" rx="2"/><polygon points="265,612 299,555 334,612"/><rect x="328" y="636" width="33" height="184" rx="2"/><polygon points="325,636 345,606 364,636"/><rect x="365" y="683" width="36" height="137" rx="2"/><rect x="363" y="677" width="40" height="8" rx="2"/><rect x="406" y="634" width="60" height="186" rx="2"/><rect x="419" y="609" width="33" height="24" rx="2"/><polygon points="416,609 436,566 455,609"/><rect x="467" y="632" width="59" height="188" rx="2"/><polygon points="464,632 497,579 529,632"/><rect x="531" y="624" width="52" height="196" rx="2"/><rect x="543" y="599" width="29" height="25" rx="2"/><polygon points="540,599 557,561 575,599"/><rect x="583" y="692" width="64" height="128" rx="2"/><rect x="598" y="652" width="35" height="40" rx="2"/><polygon points="595,652 615,606 636,652"/><rect x="649" y="658" width="51" height="162" rx="2"/><rect x="660" y="621" width="28" height="37" rx="2"/><polygon points="657,621 674,585 691,621"/><rect x="704" y="617" width="33" height="203" rx="2"/><polygon points="701,617 720,588 739,617"/><rect x="741" y="699" width="39" height="121" rx="2"/><polygon points="738,699 760,664 783,699"/><rect x="784" y="627" width="41" height="193" rx="2"/><polygon points="781,627 804,590 828,627"/><rect x="824" y="645" width="35" height="175" rx="2"/><rect x="822" y="639" width="39" height="8" rx="2"/><rect x="858" y="654" width="37" height="166" rx="2"/><ellipse cx="877" cy="654" rx="19" ry="16"/><rect x="893" y="695" width="60" height="125" rx="2"/><ellipse cx="923" cy="695" rx="30" ry="25"/><rect x="953" y="628" width="51" height="192" rx="2"/><rect x="951" y="622" width="55" height="8" rx="2"/><rect x="1004" y="623" width="42" height="197" rx="2"/><rect x="1013" y="587" width="23" height="37" rx="2"/><polygon points="1010,587 1024,557 1039,587"/><rect x="1048" y="650" width="34" height="170" rx="2"/><ellipse cx="1065" cy="650" rx="17" ry="14"/><rect x="1083" y="677" width="52" height="143" rx="2"/><ellipse cx="1109" cy="677" rx="26" ry="22"/><rect x="1135" y="606" width="61" height="214" rx="2"/><polygon points="1132,606 1165,551 1199,606"/><rect x="1194" y="643" width="35" height="177" rx="2"/><ellipse cx="1211" cy="643" rx="18" ry="15"/><rect x="1228" y="668" width="48" height="152" rx="2"/><ellipse cx="1252" cy="668" rx="24" ry="20"/><rect x="1280" y="642" width="63" height="178" rx="2"/><rect x="1294" y="616" width="35" height="27" rx="2"/><polygon points="1291,616 1311,571 1331,616"/><rect x="1344" y="595" width="44" height="225" rx="2"/><rect x="1342" y="589" width="48" height="8" rx="2"/><rect x="1390" y="686" width="61" height="134" rx="2"/><ellipse cx="1420" cy="686" rx="31" ry="26"/><rect x="1450" y="652" width="48" height="168" rx="2"/><polygon points="1447,652 1474,609 1501,652"/><rect x="1502" y="619" width="38" height="201" rx="2"/><rect x="1500" y="613" width="42" height="8" rx="2"/><rect x="1544" y="674" width="35" height="146" rx="2"/><ellipse cx="1561" cy="674" rx="17" ry="15"/><rect x="1578" y="698" width="53" height="122" rx="2"/><polygon points="1575,698 1605,650 1635,698"/></g><g fill="#ffe08e" opacity=".9"><rect x="13" y="660" width="4" height="6" rx="1.5"/><rect x="57" y="654" width="4" height="6" rx="1.5"/><rect x="53" y="643" width="4" height="6" rx="1.5"/><rect x="40" y="639" width="4" height="6" rx="1.5"/><rect x="110" y="721" width="4" height="6" rx="1.5"/><rect x="127" y="725" width="4" height="6" rx="1.5"/><rect x="97" y="684" width="4" height="6" rx="1.5"/><rect x="176" y="619" width="4" height="6" rx="1.5"/><rect x="223" y="742" width="4" height="6" rx="1.5"/><rect x="202" y="708" width="4" height="6" rx="1.5"/><rect x="240" y="694" width="4" height="6" rx="1.5"/><rect x="319" y="651" width="4" height="6" rx="1.5"/><rect x="318" y="707" width="4" height="6" rx="1.5"/><rect x="325" y="651" width="4" height="6" rx="1.5"/><rect x="313" y="667" width="4" height="6" rx="1.5"/><rect x="347" y="687" width="4" height="6" rx="1.5"/><rect x="392" y="710" width="4" height="6" rx="1.5"/><rect x="390" y="750" width="4" height="6" rx="1.5"/><rect x="413" y="750" width="4" height="6" rx="1.5"/><rect x="441" y="677" width="4" height="6" rx="1.5"/><rect x="447" y="653" width="4" height="6" rx="1.5"/><rect x="517" y="667" width="4" height="6" rx="1.5"/><rect x="486" y="693" width="4" height="6" rx="1.5"/><rect x="566" y="750" width="4" height="6" rx="1.5"/><rect x="631" y="750" width="4" height="6" rx="1.5"/><rect x="690" y="731" width="4" height="6" rx="1.5"/><rect x="684" y="719" width="4" height="6" rx="1.5"/><rect x="722" y="689" width="4" height="6" rx="1.5"/><rect x="765" y="720" width="4" height="6" rx="1.5"/><rect x="772" y="739" width="4" height="6" rx="1.5"/><rect x="836" y="674" width="4" height="6" rx="1.5"/><rect x="890" y="706" width="4" height="6" rx="1.5"/><rect x="899" y="714" width="4" height="6" rx="1.5"/><rect x="899" y="746" width="4" height="6" rx="1.5"/><rect x="998" y="718" width="4" height="6" rx="1.5"/><rect x="978" y="660" width="4" height="6" rx="1.5"/><rect x="977" y="721" width="4" height="6" rx="1.5"/><rect x="1179" y="684" width="4" height="6" rx="1.5"/><rect x="1211" y="749" width="4" height="6" rx="1.5"/><rect x="1254" y="703" width="4" height="6" rx="1.5"/><rect x="1265" y="747" width="4" height="6" rx="1.5"/><rect x="1286" y="751" width="4" height="6" rx="1.5"/><rect x="1310" y="723" width="4" height="6" rx="1.5"/><rect x="1358" y="676" width="4" height="6" rx="1.5"/><rect x="1365" y="653" width="4" height="6" rx="1.5"/><rect x="1396" y="709" width="4" height="6" rx="1.5"/><rect x="1430" y="716" width="4" height="6" rx="1.5"/><rect x="1401" y="726" width="4" height="6" rx="1.5"/><rect x="1471" y="712" width="4" height="6" rx="1.5"/><rect x="1532" y="670" width="4" height="6" rx="1.5"/><rect x="1559" y="740" width="4" height="6" rx="1.5"/><rect x="1605" y="740" width="4" height="6" rx="1.5"/></g><rect x="0" y="745" width="1600" height="155" fill="url(#sea)"/><rect x="0" y="738" width="1600" height="14" fill="#5f509c"/><rect x="264" y="853" width="97" height="3" rx="1.5" fill="#fff" opacity="0.19"/><rect x="346" y="865" width="113" height="3" rx="1.5" fill="#fff" opacity="0.19"/><rect x="808" y="798" width="40" height="3" rx="1.5" fill="#fff" opacity="0.17"/><rect x="937" y="778" width="111" height="3" rx="1.5" fill="#fff" opacity="0.14"/><rect x="372" y="775" width="130" height="3" rx="1.5" fill="#fff" opacity="0.23"/><rect x="1400" y="844" width="43" height="3" rx="1.5" fill="#fff" opacity="0.16"/><rect x="796" y="784" width="126" height="3" rx="1.5" fill="#fff" opacity="0.17"/><rect x="248" y="868" width="51" height="3" rx="1.5" fill="#fff" opacity="0.27"/><rect x="725" y="836" width="71" height="3" rx="1.5" fill="#fff" opacity="0.19"/><rect x="299" y="774" width="118" height="3" rx="1.5" fill="#fff" opacity="0.14"/><rect x="1248" y="795" width="127" height="3" rx="1.5" fill="#fff" opacity="0.26"/><rect x="1208" y="862" width="92" height="3" rx="1.5" fill="#fff" opacity="0.23"/><rect x="196" y="827" width="114" height="3" rx="1.5" fill="#fff" opacity="0.14"/><rect x="1477" y="877" width="77" height="3" rx="1.5" fill="#fff" opacity="0.17"/><rect x="722" y="816" width="130" height="3" rx="1.5" fill="#fff" opacity="0.17"/><rect x="43" y="781" width="105" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="794" y="829" width="90" height="3" rx="1.5" fill="#fff" opacity="0.23"/><rect x="355" y="843" width="90" height="3" rx="1.5" fill="#fff" opacity="0.21"/><rect x="289" y="790" width="71" height="3" rx="1.5" fill="#fff" opacity="0.27"/><rect x="555" y="842" width="68" height="3" rx="1.5" fill="#fff" opacity="0.12"/><rect x="105" y="868" width="110" height="3" rx="1.5" fill="#fff" opacity="0.17"/><rect x="1093" y="851" width="121" height="3" rx="1.5" fill="#fff" opacity="0.27"/><rect x="651" y="889" width="127" height="3" rx="1.5" fill="#fff" opacity="0.21"/><rect x="1413" y="829" width="74" height="3" rx="1.5" fill="#fff" opacity="0.14"/><rect x="1402" y="789" width="46" height="3" rx="1.5" fill="#fff" opacity="0.24"/><rect x="1238" y="828" width="115" height="3" rx="1.5" fill="#fff" opacity="0.11"/><rect x="413" y="805" width="78" height="3" rx="1.5" fill="#fff" opacity="0.13"/><rect x="111" y="811" width="121" height="3" rx="1.5" fill="#fff" opacity="0.28"/><rect x="1193" y="827" width="63" height="3" rx="1.5" fill="#fff" opacity="0.27"/><rect x="841" y="857" width="43" height="3" rx="1.5" fill="#fff" opacity="0.14"/><rect x="1341" y="865" width="119" height="3" rx="1.5" fill="#fff" opacity="0.21"/><rect x="682" y="840" width="116" height="3" rx="1.5" fill="#fff" opacity="0.16"/><rect x="855" y="803" width="109" height="3" rx="1.5" fill="#fff" opacity="0.10"/><rect x="1096" y="884" width="42" height="3" rx="1.5" fill="#fff" opacity="0.21"/><rect x="1000" y="150" width="0" height="0"/><g transform="translate(250 800) scale(1.1)"><path d="M-34 0 H34 L24 16 H-24Z" fill="#5b4d96"/><rect x="-2" y="-62" width="4" height="62" fill="#5b4d96"/><polygon points="4,-60 4,-8 38,-8" fill="#fff1f6"/><polygon points="-4,-52 -4,-8 -28,-8" fill="#fff1f6" opacity=".8"/></g><g transform="translate(780 835) scale(0.9)"><path d="M-34 0 H34 L24 16 H-24Z" fill="#6a5aab"/><rect x="-2" y="-62" width="4" height="62" fill="#6a5aab"/><polygon points="4,-60 4,-8 38,-8" fill="#ffe9d6"/><polygon points="-4,-52 -4,-8 -28,-8" fill="#ffe9d6" opacity=".8"/></g><g transform="translate(1330 806) scale(1.0)"><path d="M-34 0 H34 L24 16 H-24Z" fill="#5b4d96"/><rect x="-2" y="-62" width="4" height="62" fill="#5b4d96"/><polygon points="4,-60 4,-8 38,-8" fill="#fff1f6"/><polygon points="-4,-52 -4,-8 -28,-8" fill="#fff1f6" opacity=".8"/></g><g transform="translate(1010 775) scale(0.6)"><path d="M-34 0 H34 L24 16 H-24Z" fill="#6a5aab"/><rect x="-2" y="-62" width="4" height="62" fill="#6a5aab"/><polygon points="4,-60 4,-8 38,-8" fill="#f9e7ff"/><polygon points="-4,-52 -4,-8 -28,-8" fill="#f9e7ff" opacity=".8"/></g><g transform="translate(1508 812) scale(1.35)"><path d="M-34 0 H34 L24 16 H-24Z" fill="#5b4d96"/><rect x="-2" y="-62" width="4" height="62" fill="#5b4d96"/><polygon points="4,-60 4,-8 38,-8" fill="#fff1f6"/><polygon points="-4,-52 -4,-8 -28,-8" fill="#fff1f6" opacity=".85"/><rect x="-36" y="22" width="72" height="3" rx="1.5" fill="#fff" opacity=".25"/><rect x="-22" y="30" width="44" height="3" rx="1.5" fill="#fff" opacity=".18"/></g></svg><i class="moon"></i><svg class="dragon" viewBox="0 0 224 104" aria-hidden="true"><g fill="#5b4a92">
+<path class="wing w2" d="M140 58C146 40 156 24 176 10C170 24 170 32 172 40C164 40 158 46 156 52Z" opacity=".65"/>
+<path d="M196 36C205 37 214 40 218 44C212 46 204 46 198 47C192 50 186 54 178 60C170 68 160 76 146 80C132 84 112 84 96 80C80 82 62 86 44 84C30 82 18 76 10 68L4 72L6 62L14 62C24 70 40 74 58 72C74 70 88 64 104 62C124 58 144 58 160 54C170 48 178 40 184 34L182 24L190 31C192 32 194 34 196 36Z"/>
+<path d="M100 80C98 90 92 96 86 98L92 99C100 96 106 90 108 82Z"/><path d="M150 78C152 86 156 90 162 92L160 95C152 92 146 86 144 80Z"/>
+<path class="wing w1" d="M128 60C120 42 106 24 84 6C92 20 92 30 90 38C100 38 108 44 112 52C118 46 128 46 136 52C140 48 148 50 152 58Z"/>
+<circle cx="205" cy="40" r="1.6" fill="#efe6ff"/></g></svg></div>
 <header class="top">
-  <div class="brand"><h1>Waterdeep: Dragon Heist</h1><span id="errs" style="color:#b3262e;font-weight:700"></span>
+  <div class="brand"><span id="errs" style="color:#b3262e;font-weight:700"></span>
     <nav class="ptabs" aria-label="Sider">
       <button type="button" class="ptab" data-page="main">Hovedside</button>
       <button type="button" class="ptab" data-page="bank">Bank</button>
@@ -370,7 +455,6 @@ details.addwrap[open] { padding-bottom: 8px; }
   </div>
 </header>
 <main id="p-main" class="page" data-page="main">
-  <section class="widget g-notes" id="w-notes"><h2>Huskelapper</h2><div class="wbody" id="notes"></div></section>
   <section class="widget g-init" id="w-init"><h2>Initiativ</h2><div class="wbody" id="combat"></div></section>
   <section class="widget g-bank" id="w-bank"><h2>Katalog</h2><div class="wbody" id="catalog"></div></section>
   <div class="col g-left2">
@@ -381,12 +465,24 @@ details.addwrap[open] { padding-bottom: 8px; }
   <section class="widget g-rules" id="w-rules"><h2>Regler</h2><div class="wbody" id="rules"></div></section>
 </main>
 <main id="p-bank" class="page pbank" data-page="bank" hidden>
-  <section class="widget" id="w-acc"><h2>Kontoer</h2><div class="wbody" id="bank-acc"></div></section>
-  <section class="widget" id="w-bmain"><h2 id="bank-title">Konto</h2><div class="wbody" id="bank-main"></div></section>
-  <section class="widget" id="w-items"><h2>Eiendeler</h2><div class="wbody" id="bank-items"></div></section>
+  <div class="col g-c1">
+    <section class="widget grow1" id="w-acc"><h2>Kontoer</h2><div class="wbody" id="bank-acc"></div></section>
+    <section class="widget grow1" id="w-items"><h2>Eiendeler</h2><div class="wbody" id="bank-items"></div></section>
+  </div>
+  <section class="widget g-c2a" id="w-bmain"><h2 id="bank-title">Konto</h2><div class="wbody" id="bank-main"></div></section>
+  <section class="widget g-c2b" id="w-loans"><h2>Lån</h2><div class="wbody" id="bank-loans"></div></section>
+  <section class="widget g-c3a" id="w-svc"><h2>Leie inn</h2><div class="wbody" id="bank-svc"></div></section>
+  <section class="widget g-c3b" id="w-mats"><h2>Materialer</h2><div class="wbody" id="bank-mats"></div></section>
 </main>
 <main id="p-manor" class="page pmanor" data-page="manor" hidden>
-  <section class="widget" id="w-manor"><h2>Trollskull Manor</h2><div class="wbody" id="manor"></div></section>
+  <div class="col g-c1">
+    <section class="widget" id="w-mover"><h2 id="manor-title">Trollskull Manor</h2><div class="wbody" id="manor-over"></div></section>
+    <section class="widget grow1" id="w-mrun"><h2>Drift per tenday</h2><div class="wbody" id="manor-run"></div></section>
+  </div>
+  <section class="widget g-c2a" id="w-rooms"><h2>Rom</h2><div class="wbody" id="manor-rooms"></div></section>
+  <section class="widget g-c2b" id="w-menu"><h2>Pubmeny</h2><div class="wbody" id="manor-menu"></div></section>
+  <section class="widget g-c3a" id="w-staff"><h2>Ansatte</h2><div class="wbody" id="manor-staff"></div></section>
+  <section class="widget g-c3b" id="w-supp"><h2>Leverandører</h2><div class="wbody" id="manor-supp"></div></section>
 </main>
 
 
@@ -610,7 +706,11 @@ En lilla fjærhatt ved navn Volo kalte dem alle til The Yawning Portal. Der slo 
 
 Sporet førte dem gjennom tåke og blod i Dock Ward, til Toms lille lilla butikk, en falleferdig pub og et forlatt lager fullt av kenkuer. Under byen, i kloakkens mørke, møtte de en rotte i tutu som danset for dem, og som bestemte seg for å bli med på ferden.
 
-Slik gikk de, langs svarte vegger og mot lyden av fjerne vannrør, til de nå står utenfor Xanathars gjemmested. Lyset er svakt, døren står på gløtt, og et sted der inne venter Floon, om han ennå lever.`;
+Slik gikk de, langs svarte vegger og mot lyden av fjerne vannrør, til de kom seg inn i Xanathars gjemmested. Der inne ble Tina forbannet og stakk av, og de måtte gå videre uten henne.
+
+Dypt inne i gjemmestedet møtte de halvorken Grum'shar, en mind flayer og dens lille «barn», en hjerne som krøp rundt på egne bein. Kampen var hard, men fiendene falt én etter én. De slapp løs to fanger, og fra den forslåtte Floon fikk de endelig vite det de trengte.
+
+De tok Floon med tilbake til Volo og sa ham et og annet ord som ikke egner seg for barneører. Volo vred seg, men til slutt la han en tung nøkkel og et gammelt skjøte i hendene deres: Trollskull Manor var nå deres.`;
 /* ---------- tid og økt ---------- */
 const parseHM = t => {
   const m = /^\s*(\d{1,2})\s*[:.]?\s*(\d{2})?\s*$/.exec(String(t == null ? '' : t));
@@ -659,14 +759,14 @@ const SEED_NPCS = [
 **Tiny Diva, Enormous Ego.** Tina has advantage on saving throws against being frightened. She cannot willingly perform an action that she considers beneath her dignity unless sufficiently motivated.
 ### Actions
 **Bite.** *Melee Weapon Attack:* +5 to hit, reach 5 ft., one target. *Hit:* 5 (1d4 + 3) piercing damage.
-**Dramatic Pirouette (Recharge 5–6).** Tina spins in an extravagant pirouette. Each enemy within 5 feet must succeed on a DC 13 Dexterity saving throw or fall prone.
+**Dramatic Pirouette (Recharge 5-6).** Tina spins in an extravagant pirouette. Each enemy within 5 feet must succeed on a DC 13 Dexterity saving throw or fall prone.
 **The Grand Performance (1/Short Rest).** Tina performs an elaborate dance, accompanied by her little music box. All friendly creatures within 30 feet who can see her gain advantage on their next attack roll or Dexterity saving throw before the end of their next turn.
 ### Bonus Actions
 **En Pointe.** Tina takes the Dash, Disengage or Hide action.
 ### Reactions
 **A Most Unfortunate Interruption.** When a creature Tina can see makes an attack against an ally within 5 feet of her, she can leap into the attacker's path, forcing the attacker to make the attack roll with disadvantage. She must be able to see the attacker.
 ### Appearance & Personality
-Tina is a large, long-legged white rat weighing approximately 10–15 kg. She wears a ragged tutu fashioned from tulle, garbage bags and old curtain fabric, tied around her waist with string. Her tiny copper shoes click against stone, and a silver fork serves as her crown. Her long tail is decorated with an oversized bow, while a little music box is fastened to her belt.
+Tina is a large, long-legged white rat weighing approximately 10-15 kg. She wears a ragged tutu fashioned from tulle, garbage bags and old curtain fabric, tied around her waist with string. Her tiny copper shoes click against stone, and a silver fork serves as her crown. Her long tail is decorated with an oversized bow, while a little music box is fastened to her belt.
 She is extraordinarily theatrical, self-important and devoted to the art of dance. She expects to be addressed as Primatina Ballerina by her audience and considers being called a mere rat deeply offensive.` },
   { id: 'npc-goblin-warrior', md: `# Goblin Warrior (goblin)
 *Small Fey, Chaotic Neutral*
@@ -940,7 +1040,7 @@ She is extraordinarily theatrical, self-important and devoted to the art of danc
 ### Actions
 **Tentacles.** *Melee Attack Roll:* +7, reach 5 ft. *Hit:* 22 (4d8 + 4) psychic damage. Er målet Medium eller mindre, blir det Grappled (escape DC 14) og Stunned til grepet slippes.
 **Extract Brain.** Mot en skapning som er Grappled av Tentacles: Con save DC 15, 55 (10d10) piercing damage ved feil, halvparten ved suksess. Går målet ned til 0 HP, dør det og hjernen blir spist.
-**Mind Blast (Recharge 5–6).** 60 ft. cone. Int save DC 15: 31 (6d8 + 4) psychic damage og Stunned til slutten av flayerens neste tur ved feil, halvparten ved suksess.
+**Mind Blast (Recharge 5-6).** 60 ft. cone. Int save DC 15: 31 (6d8 + 4) psychic damage og Stunned til slutten av flayerens neste tur ved feil, halvparten ved suksess.
 **Spellcasting.** Intelligence (DC 15), ingen komponenter. At will: *Detect Thoughts*. 1/day hver: *Dominate Monster*, *Plane Shift* (bare seg selv).` },
   { id: 'npc-kenku', md: `# Kenku
 *Medium Monstrosity, Neutral*
@@ -960,7 +1060,7 @@ She is extraordinarily theatrical, self-important and devoted to the art of danc
 ### Actions
 **Shadow Blade.** *Melee or Ranged Attack Roll:* +5, reach 5 ft. or range 60 ft. *Hit:* 6 (1d6 + 3) necrotic damage. *Hit or Miss:* The blade magically returns to the kenku's hand immediately after a ranged attack.
 ### Bonus Actions
-**Eldritch Lantern (Recharge 4–6).** The kenku casts *Faerie Fire*, using Intelligence as the spellcasting ability (spell save DC 10).` }
+**Eldritch Lantern (Recharge 4-6).** The kenku casts *Faerie Fire*, using Intelligence as the spellcasting ability (spell save DC 10).` }
 ];
 
 /* ---------- tilstand ---------- */
@@ -971,8 +1071,371 @@ const DEFAULTS = {
 };
 const LOCKED_PCS = [{ id: 'pc-sariel', name: 'Sariel', ac: 10 }, { id: 'pc-ekko', name: 'Ekko', ac: 12 }, { id: 'pc-andoran', name: 'Andoran' }, { id: 'pc-marcus', name: 'Tosk', ac: 13 }];
 const REMOVED_IDS = ['pc-tina', 'pc-tosk'];
+/* ---------- felles for bank og hus ---------- */
+function fill(el, ...k) { el.replaceChildren(...k.flat(9).filter(x => x != null && x !== false)); }
+const GP = n => Math.round(n * 100);
+function splitGp(cp) { const r = Math.max(0, Math.round(cp)); return { gp: Math.floor(r / 100), sp: Math.floor((r % 100) / 10), cp: r % 10, pp: 0 }; }
+function fmtCp(cp) {
+  const neg = cp < 0, s = splitGp(Math.abs(cp));
+  const t = ['gp', 'sp', 'cp'].filter(d => s[d]).map(d => nf.format(s[d]) + ' ' + d).join(' ') || '0 gp';
+  return (neg ? '-' : '') + t;
+}
+function moneyIn(cp, label, key, onset, ph) {
+  return h('input', { type: 'text', class: 'money', value: cp == null ? '' : fmtCp(cp), placeholder: ph || 'gp', 'aria-label': label, 'data-key': key, autocomplete: 'off',
+    onfocus: e => e.target.select(), onkeydown: e => { if (e.key === 'Enter') e.target.blur(); },
+    onchange: e => { const t = e.target.value.trim(); if (!t) { onset(0); return; } const r = parseMoney(t, 'gp'); if (!r.error && r.cp >= 0) onset(r.cp); else e.target.value = cp == null ? '' : fmtCp(cp); } });
+}
+function txtIn(value, label, key, onset, ph, cls) {
+  return h('input', { type: 'text', class: cls || '', value: value || '', placeholder: ph || '', 'aria-label': label, 'data-key': key, autocomplete: 'off',
+    onkeydown: e => { if (e.key === 'Enter') e.target.blur(); }, onchange: e => onset(e.target.value.trim()) });
+}
+function accById(id) { return S.bank.accounts.find(a => a.id === id) || S.bank.accounts.find(a => a.id === 'a1') || S.bank.accounts[0]; }
+function payAcc() { return accById(S.bank.payFrom); }
+function accPay(acc, cp, note) {
+  if (cp <= 0) return true;
+  const need = splitGp(cp), u = {};
+  ORDER.forEach(d => { u[d] = -(need[d] || 0); });
+  const res = applyUnits(acc.coins, u);
+  if (!res) return false;
+  acc.log.unshift({ t: Date.now(), delta: u, note: note || '', prev: Object.assign({}, acc.coins) });
+  acc.log = acc.log.slice(0, 200);
+  acc.coins = Object.assign(newCoins(), res.coins);
+  return true;
+}
+function accDeposit(acc, cp, note) {
+  const s = splitGp(cp);
+  acc.log.unshift({ t: Date.now(), delta: { gp: s.gp, sp: s.sp, cp: s.cp }, note: note || '', prev: Object.assign({}, acc.coins) });
+  acc.log = acc.log.slice(0, 200);
+  ['gp', 'sp', 'cp'].forEach(d => { acc.coins[d] = (acc.coins[d] || 0) + s[d]; });
+}
+function paySelect(key) {
+  return h('label', { class: 'payfrom' }, h('span', {}, 'Betal fra'),
+    h('select', { 'aria-label': 'Betal fra konto', 'data-key': key, onchange: e => { S.bank.payFrom = e.target.value; bankSave(); } },
+      S.bank.accounts.map(a => { const o = h('option', { value: a.id }, a.name + ' (' + fmtCp(totalCp(a.coins)) + ')'); if (a.id === payAcc().id) o.selected = true; return o; })));
+}
+const estUi = { svc: '', mat: '', loan: '', svcKind: '', matKind: '', loanKind: '', run: null };
+const msgEl = (t, k) => h('div', { class: 'msg ' + (k || '') }, t || '');
+
+/* ---------- standardlister (forslag, kan endres) ---------- */
+const SEED_SVCS = [
+  ['Laugslisenser og tillatelser', 'Byen og laugene', 250, 'engang'],
+  ['Snekker, faglært', "Carpenters', Roofers' and Plaisterers' Guild", 2, 'dag'],
+  ['Taktekker, faglært', "Carpenters', Roofers' and Plaisterers' Guild", 2, 'dag'],
+  ['Murer og steinhugger', 'Guild of Stonecutters, Masons, Potters and Tile-Makers', 2, 'dag'],
+  ['Rørlegger og kjellerarbeid', "Cellarers' and Plumbers' Guild", 2, 'dag'],
+  ['Glassmester', "Glassblowers', Glaziers' and Spectaclemakers' Guild", 2, 'dag'],
+  ['Maler og pussarbeid', "Carpenters', Roofers' and Plaisterers' Guild", 1.5, 'dag'],
+  ['Hjelpearbeider, ufaglært', 'Fri arbeidskraft', 0.2, 'dag'],
+  ['Rengjøring av hele huset', 'Fri arbeidskraft', 5, 'jobb'],
+  ['Skadedyrbekjemper', 'Fri arbeidskraft', 5, 'jobb'],
+  ['Hele laget fra snekkerlauget (5 mann)', "Carpenters', Roofers' and Plaisterers' Guild", 10, 'dag'],
+  ['Magisk vern av hvelv eller dør', 'Watchful Order of Magists and Protectors', 50, 'jobb'],
+  ['Medlemskap i Fellowship of Innkeepers', 'Fellowship of Innkeepers', 10, 'engang']
+];
+const SEED_MATS = [
+  ['Planker, bunt à 10', 'Byggevarer', 2, 'bunt'],
+  ['Takbjelke', 'Byggevarer', 0.5, 'stk'],
+  ['Spiker, pose à 100', 'Byggevarer', 0.5, 'pose'],
+  ['Skifer til tak, 100 stk', 'Byggevarer', 10, 'sett'],
+  ['Murstein, 100 stk', 'Byggevarer', 4, 'sett'],
+  ['Kalk og mørtel, sekk', 'Byggevarer', 0.2, 'sekk'],
+  ['Vindusrute', 'Byggevarer', 10, 'stk'],
+  ['Kalkmaling, bøtte', 'Byggevarer', 1, 'bøtte'],
+  ['Bord, enkelt', 'Møbler', 3, 'stk'],
+  ['Stol eller krakk', 'Møbler', 1, 'stk'],
+  ['Seng med madrass', 'Møbler', 8, 'stk'],
+  ['Langbenk', 'Møbler', 2, 'stk'],
+  ['Bardisk, ny', 'Møbler', 40, 'stk'],
+  ['Krus i tinn, 10 stk', 'Utstyr', 2, 'sett'],
+  ['Tallerkener og bestikk til 10', 'Utstyr', 5, 'sett'],
+  ['Jerngryte', 'Utstyr', 2, 'stk'],
+  ['Tønne', 'Utstyr', 2, 'stk'],
+  ['Lykt', 'Utstyr', 5, 'stk'],
+  ['Lampeolje, flaske', 'Utstyr', 0.1, 'stk'],
+  ['Lås', 'Utstyr', 10, 'stk'],
+  ['Ullteppe', 'Utstyr', 0.5, 'stk'],
+  ['Rengjøringsutstyr', 'Utstyr', 0.5, 'sett']
+];
+const SEED_ROOMS = [
+  ['Kjeller', 'Vinkjeller og lager'], ['Kjeller', 'Brønn'],
+  ['1. etasje', 'Skjenkestue'], ['1. etasje', 'Kjøkken'], ['1. etasje', 'Spiskammer'], ['1. etasje', 'Bakrom'], ['1. etasje', 'Toalett'],
+  ['2. etasje', 'Peisestue'], ['2. etasje', 'Kontor'], ['2. etasje', 'Soverom 1'], ['2. etasje', 'Soverom 2'], ['2. etasje', 'Bad'],
+  ['3. etasje', 'Gjesterom 1'], ['3. etasje', 'Gjesterom 2'], ['3. etasje', 'Gjesterom 3'],
+  ['Tårn', 'Tårnrom']
+];
+const FLOORS = ['Kjeller', '1. etasje', '2. etasje', '3. etasje', 'Tårn', 'Uteområde'];
+const SEED_SUPP = [
+  ['Amberglass Vinhandel', 'Vin', 'Importerer vin fra Amn og Tethyr'],
+  ['Dunbarrow Bryggeri', 'Øl og mjød', 'Leverer fat til skjenkesteder i North Ward'],
+  ['Justyn Rassk', 'Kjøtt', 'Slakterlauget. Krever gjerne litt ekstra under bordet'],
+  ['Bakerlauget', 'Brød', 'Daglig levering før soloppgang'],
+  ['Torget i The Market', 'Grønt og ost', 'Kjøpes på torget, ingen fast avtale']
+];
+const SEED_MENU = [
+  ['Husøl, krus', 'Dunbarrow Bryggeri', 0.02, 0.04, true],
+  ['Mjød, krus', 'Dunbarrow Bryggeri', 0.03, 0.06, false],
+  ['Vin, kanne', 'Amberglass Vinhandel', 0.1, 0.2, true],
+  ['Fin vin, flaske', 'Amberglass Vinhandel', 5, 10, false],
+  ['Brød og ost', 'Bakerlauget', 0.1, 0.2, true],
+  ['Enkel middag', 'Justyn Rassk', 0.1, 0.3, true],
+  ['Stek med tilbehør', 'Justyn Rassk', 0.3, 0.8, false]
+];
+function normEstateBank(b) {
+  if (!b.bankName) b.bankName = 'The Gilded Scale';
+  if (!b.advisor) b.advisor = 'Ottilie Penbright';
+  if (!Array.isArray(b.loans)) b.loans = [];
+  if (!Array.isArray(b.orders)) b.orders = [];
+  if (!Array.isArray(b.svcs)) b.svcs = SEED_SVCS.map(x => ({ id: uid(), name: x[0], guild: x[1], price: GP(x[2]), unit: x[3] }));
+  if (!Array.isArray(b.mats)) b.mats = SEED_MATS.map(x => ({ id: uid(), name: x[0], kind: x[1], price: GP(x[2]), unit: x[3] }));
+  if (!b.accounts.some(a => a.id === b.payFrom)) b.payFrom = b.accounts.some(a => a.id === 'a1') ? 'a1' : b.accounts[0].id;
+  return b;
+}
+function normManor(d) {
+  const m = Object.assign({}, d || {});
+  if (!m.name) m.name = 'Trollskull Manor';
+  if (!Array.isArray(m.rooms)) m.rooms = SEED_ROOMS.map(x => ({ id: uid(), floor: x[0], name: x[1], pct: 0, note: '' }));
+  if (!Array.isArray(m.staff)) m.staff = [];
+  if (!Array.isArray(m.supp)) m.supp = SEED_SUPP.map(x => ({ id: uid(), name: x[0], kind: x[1], note: x[2] }));
+  if (!Array.isArray(m.menu)) m.menu = SEED_MENU.map(x => ({ id: uid(), name: x[0], supp: x[1], buy: GP(x[2]), sell: GP(x[3]), on: x[4] }));
+  if (!Number.isFinite(m.upkeep)) m.upkeep = GP(5);
+  if (!Number.isFinite(m.bonus)) m.bonus = 0;
+  if (!Array.isArray(m.runs)) m.runs = [];
+  return m;
+}
+
+/* ---------- bank: lån ---------- */
+function renderLoans() {
+  const root = $('#bank-loans'); if (!root) return;
+  const B = S.bank;
+  const amt = h('input', { type: 'text', placeholder: 'Beløp, f.eks. 500 gp', 'aria-label': 'Lånebeløp', 'data-key': 'loan-amt', autocomplete: 'off' });
+  const rate = h('input', { type: 'text', placeholder: 'Rente %', value: '2', 'aria-label': 'Rente i prosent per tenday', 'data-key': 'loan-rate', autocomplete: 'off', class: 'narrow' });
+  const why = h('input', { type: 'text', placeholder: 'Til hva?', 'aria-label': 'Hva lånet gjelder', 'data-key': 'loan-why', autocomplete: 'off' });
+  const take = () => {
+    const r = parseMoney(amt.value, 'gp'); const pr = parseFloat(String(rate.value).replace(',', '.'));
+    if (r.error || r.cp <= 0) { estUi.loan = r.error || 'Skriv et beløp.'; estUi.loanKind = 'err'; renderLoans(); return; }
+    const acc = payAcc();
+    B.loans.push({ id: uid(), t: Date.now(), name: why.value.trim() || 'Lån', principal: r.cp, balance: r.cp, rate: Number.isFinite(pr) ? pr : 0, paid: 0, acc: acc.id });
+    accDeposit(acc, r.cp, 'Lån fra ' + B.bankName + (why.value.trim() ? ': ' + why.value.trim() : ''));
+    estUi.loan = fmtCp(r.cp) + ' satt inn på ' + acc.name + '.'; estUi.loanKind = 'ok'; bankSave();
+  };
+  [amt, rate, why].forEach(x => x.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); take(); } }));
+  const total = B.loans.reduce((s, l) => s + l.balance, 0);
+  keepFocus(() => fill(root, 
+    h('div', { class: 'bankcard' },
+      h('div', { class: 'bkrow' }, h('span', { class: 'muted' }, 'Bank'), txtIn(B.bankName, 'Navn på banken', 'bk-name', v => { if (v) B.bankName = v; bankSave(); }, '', 'plain strong')),
+      h('div', { class: 'bkrow' }, h('span', { class: 'muted' }, 'Rådgiver'), txtIn(B.advisor, 'Navn på rådgiveren', 'bk-adv', v => { if (v) B.advisor = v; bankSave(); }, '', 'plain'))),
+    h('div', { class: 'sub' }, 'Ta opp lån'),
+    h('div', { class: 'loanrow' }, amt, rate, why, h('button', { type: 'button', class: 'btn primary small', onclick: take }, 'Ta opp')),
+    paySelect('pay-loan'),
+    msgEl(estUi.loan, estUi.loanKind),
+    h('div', { class: 'sub' }, 'Lån', total ? h('span', { class: 'subnum' }, 'Skylder ' + fmtCp(total)) : null),
+    B.loans.length ? h('ul', { class: 'list' }, B.loans.map(l => {
+      const pay = h('input', { type: 'text', placeholder: 'Avdrag', 'aria-label': 'Avdrag på ' + l.name, 'data-key': 'lp-' + l.id, autocomplete: 'off', class: 'narrow2' });
+      const doPay = () => {
+        const r = parseMoney(pay.value, 'gp'); if (r.error || r.cp <= 0) { estUi.loan = r.error || 'Skriv et beløp.'; estUi.loanKind = 'err'; renderLoans(); return; }
+        const cp = Math.min(r.cp, l.balance), acc = payAcc();
+        if (!accPay(acc, cp, 'Avdrag til ' + B.bankName + ': ' + l.name)) { estUi.loan = 'Ikke nok på ' + acc.name + '.'; estUi.loanKind = 'err'; renderLoans(); return; }
+        l.balance -= cp; l.paid += cp; estUi.loan = 'Betalte ' + fmtCp(cp) + '.' + (l.balance <= 0 ? ' Lånet er nedbetalt!' : ''); estUi.loanKind = 'ok'; bankSave();
+      };
+      pay.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doPay(); } });
+      const interest = Math.round(l.balance * l.rate / 100);
+      return h('li', { class: 'loan' + (l.balance <= 0 ? ' done' : '') },
+        h('div', { class: 'lhead' }, h('strong', {}, l.name), h('span', { class: 'muted' }, timeStr(l.t)), h('span', { class: 'grow' }),
+          l.balance <= 0 ? twoStep('Fjern', 'Sikker?', () => { B.loans = B.loans.filter(x => x !== l); bankSave(); }, 'small ghost') : null),
+        h('div', { class: 'lnums' },
+          h('div', {}, h('small', {}, 'Lånt'), h('b', {}, fmtCp(l.principal))),
+          h('div', {}, h('small', {}, 'Betalt'), h('b', {}, fmtCp(l.paid))),
+          h('div', {}, h('small', {}, 'Gjenstår'), h('b', { class: l.balance > 0 ? 'neg' : 'pos' }, fmtCp(l.balance))),
+          h('div', {}, h('small', {}, 'Rente'), h('b', {}, nf.format(l.rate) + ' % per tenday'))),
+        l.balance > 0 ? h('div', { class: 'row' }, pay, h('button', { type: 'button', class: 'btn small', onclick: doPay }, 'Betal'),
+          interest > 0 ? h('button', { type: 'button', class: 'btn small ghost', title: 'Legg til rente for en tenday', onclick: () => { l.balance += interest; estUi.loan = 'La til ' + fmtCp(interest) + ' i rente på ' + l.name + '.'; estUi.loanKind = 'ok'; bankSave(); } }, '+ rente ' + fmtCp(interest)) : null) : null);
+    })) : h('div', { class: 'muted' }, 'Ingen lån ennå. ' + B.advisor + ' venter ved skranken.')));
+}
+
+/* ---------- bank: leie inn og materialer ---------- */
+function shopList(kind) {
+  const B = S.bank, isSvc = kind === 'svc', list = isSvc ? B.svcs : B.mats;
+  const root = $(isSvc ? '#bank-svc' : '#bank-mats'); if (!root) return;
+  const ui = isSvc ? 'svc' : 'mat';
+  const buy = (x, qty) => {
+    const n = Math.max(1, toInt(String(qty).trim(), 1)), total = x.price * n, acc = payAcc();
+    const what = (isSvc ? 'Leie: ' : 'Materialer: ') + (n > 1 ? n + ' × ' : '') + x.name + (isSvc && x.unit === 'dag' ? ' (' + n + ' dag' + (n > 1 ? 'er' : '') + ')' : '');
+    if (!accPay(acc, total, what)) { estUi[ui] = 'Ikke nok på ' + acc.name + ' (' + fmtCp(totalCp(acc.coins)) + ').'; estUi[ui + 'Kind'] = 'err'; bankSave(); return; }
+    B.orders.unshift({ id: uid(), t: Date.now(), kind, name: x.name, qty: n, unit: x.unit, total, acc: acc.id, status: isSvc ? 'bestilt' : 'levert' });
+    B.orders = B.orders.slice(0, 150);
+    estUi[ui] = 'Betalte ' + fmtCp(total) + ' fra ' + acc.name + '.'; estUi[ui + 'Kind'] = 'ok'; bankSave();
+  };
+  const nm = h('input', { type: 'text', placeholder: isSvc ? 'Ny tjeneste' : 'Nytt materiale', 'aria-label': 'Navn', 'data-key': ui + '-newn', autocomplete: 'off' });
+  const pr = h('input', { type: 'text', placeholder: 'Pris', 'aria-label': 'Pris', 'data-key': ui + '-newp', autocomplete: 'off', class: 'narrow2' });
+  const add = () => {
+    const r = parseMoney(pr.value || '0', 'gp'); if (!nm.value.trim()) { nm.focus(); return; }
+    list.push(isSvc ? { id: uid(), name: nm.value.trim(), guild: 'Eget', price: r.error ? 0 : r.cp, unit: 'dag' } : { id: uid(), name: nm.value.trim(), kind: 'Eget', price: r.error ? 0 : r.cp, unit: 'stk' });
+    bankSave();
+  };
+  [nm, pr].forEach(x => x.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } }));
+  const hires = isSvc ? B.orders.filter(o => o.kind === 'svc' && o.status !== 'ferdig') : [];
+  const NEXT = { bestilt: 'pågår', 'pågår': 'ferdig' };
+  const groups = {};
+  list.forEach(x => { const g = isSvc ? (x.unit === 'engang' ? 'Engangsavgifter' : 'Håndverkere og hjelp') : x.kind; (groups[g] = groups[g] || []).push(x); });
+  keepFocus(() => fill(root, 
+    paySelect('pay-' + ui),
+    msgEl(estUi[ui], estUi[ui + 'Kind']),
+    hires.length ? h('div', { class: 'sub' }, 'Leid inn nå') : null,
+    hires.length ? h('ul', { class: 'list' }, hires.map(o => h('li', { class: 'item' },
+      h('span', { class: 'nm' }, (o.qty > 1 ? o.qty + ' × ' : '') + o.name, h('em', {}, fmtCp(o.total) + ' · ' + timeStr(o.t))),
+      h('button', { type: 'button', class: 'btn small stat ' + o.status, title: 'Trykk for å endre status', onclick: () => { o.status = NEXT[o.status] || 'ferdig'; bankSave(); } }, o.status)))) : null,
+    ...Object.keys(groups).map(g => [h('div', { class: 'sub' }, g), h('ul', { class: 'list' }, groups[g].map(x => {
+      const q = h('input', { type: 'text', inputmode: 'numeric', value: '1', 'aria-label': 'Antall', title: isSvc && x.unit === 'dag' ? 'Antall dager' : 'Antall', 'data-key': 'q-' + x.id, class: 'qty', autocomplete: 'off', onfocus: e => e.target.select() });
+      q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); buy(x, q.value); } });
+      return h('li', { class: 'item shop' },
+        h('span', { class: 'nm' }, x.name, h('em', {}, isSvc ? x.guild : 'per ' + x.unit)),
+        moneyIn(x.price, 'Pris for ' + x.name, 'p-' + x.id, v => { x.price = v; bankSave(); }),
+        x.unit === 'engang' || x.unit === 'jobb' ? h('span') : q,
+        h('button', { type: 'button', class: 'btn small', onclick: () => buy(x, x.unit === 'engang' || x.unit === 'jobb' ? 1 : q.value) }, isSvc ? 'Leie' : 'Kjøp'),
+        h('button', { type: 'button', class: 'btn small sq xdel', title: 'Fjern fra listen', 'aria-label': 'Fjern ' + x.name, onclick: () => { const L = isSvc ? B.svcs : B.mats; L.splice(L.indexOf(x), 1); bankSave(); } }, '×'));
+    }))]).flat(),
+    h('div', { class: 'sub' }, 'Legg til egen'),
+    h('div', { class: 'loanrow three' }, nm, pr, h('button', { type: 'button', class: 'btn small', onclick: add }, 'Legg til'))));
+}
+
+/* ---------- Trollskull Manor ---------- */
+function manorSave() { queueSave('manor'); renderManor(); }
+const DMG_TABLE = [
+  [20, 'Dere må betale 1,5 × vedlikeholdet.', m => -1.5 * m, null],
+  [30, 'Dere må betale hele vedlikeholdet.', m => -m, null],
+  [40, 'Dere må betale halve vedlikeholdet.', m => -0.5 * m, null],
+  [60, 'Kroa dekker sitt eget vedlikehold.', () => 0, null],
+  [80, 'Kroa dekker vedlikeholdet og tjener 1d6 × 5 gp.', null, [1, 6]],
+  [90, 'Kroa dekker vedlikeholdet og tjener 2d8 × 5 gp.', null, [2, 8]],
+  [9999, 'Kroa dekker vedlikeholdet og tjener 3d10 × 5 gp.', null, [3, 10]]
+];
+const rollDie = n => 1 + Math.floor(Math.random() * n);
+function manorCost(M) { return M.staff.reduce((s, x) => s + (x.wage || 0), 0) * 10 + (M.upkeep || 0); }
+function renderManor() {
+  const M = S.manor; if (!M || !$('#manor-rooms')) return;
+  const rooms = M.rooms, avg = rooms.length ? Math.round(rooms.reduce((s, r) => s + (r.pct || 0), 0) / rooms.length) : 0;
+  const done = rooms.filter(r => r.pct >= 100).length, wages = M.staff.reduce((s, x) => s + (x.wage || 0), 0);
+  const loans = S.bank.loans.reduce((s, l) => s + l.balance, 0), fk = accById('a1');
+  const bar = pct => h('div', { class: 'pbar' }, h('i', { style: 'width:' + Math.max(0, Math.min(100, pct)) + '%' }));
+  $('#manor-title').textContent = M.name;
+  keepFocus(() => fill($('#manor-over'), 
+    txtIn(M.name, 'Navn på kroa', 'mn-name', v => { if (v) M.name = v; manorSave(); }, 'Navn på kroa', 'plain strong big'),
+    h('div', { class: 'bigpct' }, avg + ' %', h('small', {}, ' ferdig')), bar(avg),
+    h('div', { class: 'kv' },
+      h('span', {}, 'Ferdige rom'), h('b', {}, done + ' av ' + rooms.length),
+      h('span', {}, 'Ansatte'), h('b', {}, String(M.staff.length)),
+      h('span', {}, 'Lønn per tenday'), h('b', {}, fmtCp(wages * 10)),
+      h('span', {}, 'På menyen'), h('b', {}, M.menu.filter(x => x.on).length + ' retter'),
+      h('span', {}, fk.name), h('b', {}, fmtCp(totalCp(fk.coins))),
+      h('span', {}, 'Lån i banken'), h('b', { class: loans ? 'neg' : '' }, fmtCp(loans)))));
+
+  // rom
+  const floors = FLOORS.concat([...new Set(rooms.map(r => r.floor))].filter(f => !FLOORS.includes(f)));
+  const rn = h('input', { type: 'text', placeholder: 'Nytt rom', 'aria-label': 'Navn på nytt rom', 'data-key': 'room-new', autocomplete: 'off' });
+  const rf = h('select', { 'aria-label': 'Etasje', 'data-key': 'room-floor' }, FLOORS.map(f => h('option', { value: f }, f)));
+  const addRoom = () => { if (!rn.value.trim()) { rn.focus(); return; } rooms.push({ id: uid(), floor: rf.value, name: rn.value.trim(), pct: 0, note: '' }); manorSave(); };
+  rn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addRoom(); } });
+  keepFocus(() => fill($('#manor-rooms'), 
+    ...floors.filter(f => rooms.some(r => r.floor === f)).map(f => {
+      const rs = rooms.filter(r => r.floor === f), fa = Math.round(rs.reduce((s, r) => s + r.pct, 0) / rs.length);
+      return [h('div', { class: 'sub' }, f, h('span', { class: 'subnum' }, fa + ' %')),
+        h('ul', { class: 'list' }, rs.map(r => h('li', { class: 'room' + (r.pct >= 100 ? ' done' : '') },
+          h('div', { class: 'rtop' }, h('strong', {}, r.name),
+            h('input', { type: 'range', min: '0', max: '100', step: '10', value: r.pct, 'aria-label': 'Hvor ferdig ' + r.name + ' er', 'data-key': 'rr-' + r.id,
+              oninput: e => { e.target.nextSibling.textContent = e.target.value + ' %'; }, onchange: e => { r.pct = +e.target.value; manorSave(); } }),
+            h('span', { class: 'rpct' }, r.pct + ' %'),
+            h('button', { type: 'button', class: 'btn small sq xdel', title: 'Fjern rommet', 'aria-label': 'Fjern ' + r.name, onclick: () => { M.rooms = rooms.filter(x => x !== r); manorSave(); } }, '×')),
+          txtIn(r.note, 'Hva som trengs i ' + r.name, 'rn-' + r.id, v => { r.note = v; manorSave(); }, 'Hva trengs? f.eks. nytt gulv, 2 vinduer', 'plain small'))))];
+    }).flat(),
+    h('div', { class: 'loanrow three' }, rn, rf, h('button', { type: 'button', class: 'btn small', onclick: addRoom }, 'Legg til'))));
+
+  // meny
+  const mn = h('input', { type: 'text', placeholder: 'Ny rett eller drikke', 'aria-label': 'Ny rett', 'data-key': 'menu-new', autocomplete: 'off' });
+  const addMenu = () => { if (!mn.value.trim()) { mn.focus(); return; } M.menu.push({ id: uid(), name: mn.value.trim(), supp: (M.supp[0] || {}).name || '', buy: 0, sell: 0, on: true }); manorSave(); };
+  mn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addMenu(); } });
+  keepFocus(() => fill($('#manor-menu'), 
+    h('div', { class: 'mhead', 'aria-hidden': 'true' }, ['', 'Navn', 'Leverandør', 'Innkjøp', 'Pris', 'Fortjeneste', ''].map(t => h('span', {}, t))),
+    h('ul', { class: 'list' }, M.menu.map(x => {
+      const prof = (x.sell || 0) - (x.buy || 0);
+      return h('li', { class: 'mrow' + (x.on ? '' : ' off') },
+        h('button', { type: 'button', class: 'onbtn' + (x.on ? ' on' : ''), title: x.on ? 'På menyen' : 'Ikke på menyen', 'aria-pressed': x.on ? 'true' : 'false', 'aria-label': 'På menyen: ' + x.name, onclick: () => { x.on = !x.on; manorSave(); } }, x.on ? '✓' : ''),
+        txtIn(x.name, 'Navn', 'mnm-' + x.id, v => { if (v) x.name = v; manorSave(); }, '', 'plain strong'),
+        h('select', { 'aria-label': 'Leverandør for ' + x.name, 'data-key': 'ms-' + x.id, onchange: e => { x.supp = e.target.value; manorSave(); } },
+          [h('option', { value: '' }, 'Ingen')].concat(M.supp.map(sp => { const o = h('option', { value: sp.name }, sp.name); if (sp.name === x.supp) o.selected = true; return o; }))),
+        moneyIn(x.buy, 'Innkjøpspris for ' + x.name, 'mb-' + x.id, v => { x.buy = v; manorSave(); }),
+        moneyIn(x.sell, 'Utsalgspris for ' + x.name, 'mp-' + x.id, v => { x.sell = v; manorSave(); }),
+        h('span', { class: 'mprof ' + (prof < 0 ? 'neg' : 'pos') }, fmtCp(prof)),
+        h('button', { type: 'button', class: 'btn small sq xdel', title: 'Fjern', 'aria-label': 'Fjern ' + x.name, onclick: () => { M.menu = M.menu.filter(y => y !== x); manorSave(); } }, '×'));
+    })),
+    h('div', { class: 'addrow' }, mn, h('button', { type: 'button', class: 'btn small', onclick: addMenu }, 'Legg til'))));
+
+  // ansatte
+  const sn = h('input', { type: 'text', placeholder: 'Navn', 'aria-label': 'Navn på ansatt', 'data-key': 'st-n', autocomplete: 'off' });
+  const sr = h('input', { type: 'text', placeholder: 'Rolle, f.eks. kokk', 'aria-label': 'Rolle', 'data-key': 'st-r', autocomplete: 'off' });
+  const sw = h('input', { type: 'text', placeholder: 'Lønn/dag', 'aria-label': 'Lønn per dag', 'data-key': 'st-w', autocomplete: 'off', class: 'narrow2' });
+  const addSt = () => { if (!sn.value.trim()) { sn.focus(); return; } const r = parseMoney(sw.value || '0', 'gp'); M.staff.push({ id: uid(), name: sn.value.trim(), role: sr.value.trim(), wage: r.error ? 0 : r.cp }); manorSave(); };
+  [sn, sr, sw].forEach(x => x.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addSt(); } }));
+  keepFocus(() => fill($('#manor-staff'), 
+    M.staff.length ? h('ul', { class: 'list' }, M.staff.map(x => h('li', { class: 'item shop2' },
+      h('span', { class: 'nm' }, x.name, h('em', {}, x.role || 'Ingen rolle')),
+      moneyIn(x.wage, 'Lønn per dag for ' + x.name, 'sw-' + x.id, v => { x.wage = v; manorSave(); }),
+      h('button', { type: 'button', class: 'btn small sq xdel', title: 'Si opp', 'aria-label': 'Fjern ' + x.name, onclick: () => { M.staff = M.staff.filter(y => y !== x); manorSave(); } }, '×'))))
+      : h('div', { class: 'muted' }, 'Ingen ansatte ennå. Faglært hjelp koster rundt 2 gp per dag, ufaglært rundt 2 sp.'),
+    M.staff.length ? h('div', { class: 'muted' }, 'Lønn per dag ' + fmtCp(wages) + ', per tenday ' + fmtCp(wages * 10)) : null,
+    h('div', { class: 'sub' }, 'Ansett'),
+    h('div', { class: 'stackform' }, sn, sr, h('div', { class: 'addrow' }, sw, h('button', { type: 'button', class: 'btn small', onclick: addSt }, 'Ansett')))));
+
+  // leverandører
+  const pn = h('input', { type: 'text', placeholder: 'Navn', 'aria-label': 'Navn på leverandør', 'data-key': 'sp-n', autocomplete: 'off' });
+  const pk = h('input', { type: 'text', placeholder: 'Leverer, f.eks. vin', 'aria-label': 'Hva de leverer', 'data-key': 'sp-k', autocomplete: 'off' });
+  const addSp = () => { if (!pn.value.trim()) { pn.focus(); return; } M.supp.push({ id: uid(), name: pn.value.trim(), kind: pk.value.trim(), note: '' }); manorSave(); };
+  [pn, pk].forEach(x => x.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addSp(); } }));
+  keepFocus(() => fill($('#manor-supp'), 
+    h('ul', { class: 'list' }, M.supp.map(x => h('li', { class: 'supp' },
+      h('div', { class: 'rtop' }, h('strong', {}, x.name), h('span', { class: 'tag npc' }, x.kind || 'Annet'), h('span', { class: 'grow' }),
+        h('button', { type: 'button', class: 'btn small sq xdel', title: 'Fjern', 'aria-label': 'Fjern ' + x.name, onclick: () => { M.supp = M.supp.filter(y => y !== x); manorSave(); } }, '×')),
+      txtIn(x.note, 'Notat om ' + x.name, 'spn-' + x.id, v => { x.note = v; manorSave(); }, 'Notat, priser, avtaler', 'plain small')))),
+    h('div', { class: 'sub' }, 'Ny leverandør'),
+    h('div', { class: 'stackform' }, pn, h('div', { class: 'addrow' }, pk, h('button', { type: 'button', class: 'btn small', onclick: addSp }, 'Legg til')))));
+
+  // drift
+  const cost = manorCost(M), run = estUi.run;
+  const own = h('input', { type: 'text', inputmode: 'numeric', placeholder: 'd100', title: 'Skriv inn eget kast, eller la stå tomt', 'aria-label': 'Eget d100-kast', 'data-key': 'run-d', autocomplete: 'off', class: 'narrow' });
+  const doRun = () => {
+    const t = own.value.trim(), d = /^\d+$/.test(t) ? Math.min(100, Math.max(1, +t)) : rollDie(100);
+    const total = d + 10 + (M.bonus || 0), row = DMG_TABLE.find(r => total <= r[0]);
+    let cp, detail = '';
+    if (row[3]) { const rolls = Array.from({ length: row[3][0] }, () => rollDie(row[3][1])), sum = rolls.reduce((a, b) => a + b, 0); cp = GP(sum * 5); detail = rolls.join(' + ') + ' = ' + sum + ', × 5'; }
+    else cp = Math.round(row[2](cost));
+    estUi.run = { d, total, text: row[1], cp, detail, booked: false };
+    renderManor();
+  };
+  keepFocus(() => fill($('#manor-run'), 
+    h('div', { class: 'kv' },
+      h('span', {}, 'Lønn per tenday'), h('b', {}, fmtCp(wages * 10)),
+      h('span', {}, 'Andre utgifter'), moneyIn(M.upkeep, 'Andre utgifter per tenday', 'mn-up', v => { M.upkeep = v; manorSave(); }),
+      h('span', {}, 'Vedlikehold totalt'), h('b', {}, fmtCp(cost)),
+      h('span', {}, 'Bonus på kastet'), h('input', { type: 'text', inputmode: 'numeric', value: M.bonus || 0, 'aria-label': 'Bonus på kastet', 'data-key': 'mn-bonus', class: 'money', onfocus: e => e.target.select(), onkeydown: e => { if (e.key === 'Enter') e.target.blur(); }, onchange: e => { M.bonus = toInt(e.target.value.trim(), 0); manorSave(); } })),
+    h('div', { class: 'row' }, own, h('button', { type: 'button', class: 'btn primary small', onclick: doRun }, 'Rull en tenday')),
+    run ? h('div', { class: 'runres' },
+      h('div', {}, h('b', {}, 'd100 ' + run.d + ' + 10 dager' + (M.bonus ? ' + ' + M.bonus : '') + ' = ' + run.total)),
+      h('div', {}, run.text), run.detail ? h('div', { class: 'muted' }, run.detail) : null,
+      h('div', { class: 'runamt ' + (run.cp < 0 ? 'neg' : 'pos') }, (run.cp > 0 ? '+' : '') + fmtCp(run.cp)),
+      run.booked ? h('div', { class: 'msg ok' }, 'Ført i ' + payAcc().name + '.')
+        : run.cp !== 0 ? h('button', { type: 'button', class: 'btn small', onclick: () => {
+          const acc = payAcc();
+          if (run.cp > 0) accDeposit(acc, run.cp, 'Overskudd fra ' + M.name);
+          else if (!accPay(acc, -run.cp, 'Drift av ' + M.name)) { run.err = 'Ikke nok på ' + acc.name + '.'; renderManor(); return; }
+          run.booked = true; M.runs.unshift({ t: Date.now(), total: run.total, cp: run.cp }); M.runs = M.runs.slice(0, 30);
+          queueSave('bank'); renderBank(); manorSave();
+        } }, run.cp > 0 ? 'Sett inn i ' + payAcc().name : 'Betal fra ' + payAcc().name) : null,
+      run.err ? h('div', { class: 'msg err' }, run.err) : null) : h('div', { class: 'muted' }, 'Etter DMG s. 129: d100 + antall dager. Det som betales eller tjenes, føres i banken.'),
+    M.runs.length ? h('ul', { class: 'log' }, M.runs.slice(0, 6).map(x => h('li', {}, h('time', {}, timeStr(x.t)), h('b', { class: x.cp < 0 ? 'neg' : 'pos' }, (x.cp > 0 ? '+' : '') + fmtCp(x.cp)), h('span', {}, 'kast ' + x.total)))) : null));
+}
+
 const NORM = {
   catalog: normCatalog,
+  manor: normManor,
   bank(d) {
     const b = Object.assign({ accounts: [], active: null }, d || {});
     b.accounts = Array.isArray(b.accounts) ? b.accounts.filter(a => a && a.id) : [];
@@ -984,7 +1447,7 @@ const NORM = {
       a.log = Array.isArray(a.log) ? a.log.filter(x => x && x.t) : [];
     });
     if (!b.accounts.some(a => a.id === b.active)) b.active = b.accounts[0].id;
-    return b;
+    return normEstateBank(b);
   },
   npcs(d) {
     const n = Object.assign({ list: [] }, d || {});
@@ -1021,8 +1484,8 @@ const NORM = {
     return c;
   }
 };
-const S = { catalog: NORM.catalog(), combat: NORM.combat(), npcs: NORM.npcs(), notes: NORM.notes(), bank: NORM.bank() };
-const KEYS = ['catalog', 'combat', 'npcs', 'notes', 'bank'];
+const S = { catalog: NORM.catalog(), combat: NORM.combat(), npcs: NORM.npcs(), notes: NORM.notes(), bank: NORM.bank(), manor: NORM.manor() };
+const KEYS = ['catalog', 'combat', 'npcs', 'notes', 'bank', 'manor'];
 
 /* ---------- lagring ---------- */
 let db = null, downloads = null;
@@ -1078,7 +1541,8 @@ function adopt(key, data) {
   S[key] = next;
   lsSave(key);
   if (key === 'catalog') renderCatalog();
-  else if (key === 'bank') renderBank();
+  else if (key === 'bank') { renderBank(); renderManor(); }
+  else if (key === 'manor') renderManor();
   else if (key === 'npcs') { renderNpc(); renderSheets(); }
   else if (key === 'notes') renderNotes();
   else renderCombat();
@@ -1139,7 +1603,7 @@ function renderCatalog() {
         return (q ? (a.name.toLowerCase().startsWith(q) ? 0 : 1) - (b.name.toLowerCase().startsWith(q) ? 0 : 1) : 0) || (cur ? 0 : cats.indexOf(a.cat) - cats.indexOf(b.cat)) || a.name.localeCompare(b.name, 'nb');
       });
     const sortSel = h('select', { class: 'sortsel', 'aria-label': 'Sorter', onchange: e => { catUi.sort = e.target.value; renderCatalog(); } },
-      [['navn', 'Navn A–Å'], ['stigende', 'Pris ↑'], ['synkende', 'Pris ↓']].map(o => h('option', { value: o[0], selected: catUi.sort === o[0] }, o[1])));
+      [['navn', 'Navn A til Å'], ['stigende', 'Pris ↑'], ['synkende', 'Pris ↓']].map(o => h('option', { value: o[0], selected: catUi.sort === o[0] }, o[1])));
     const back = h('button', { type: 'button', class: 'btn small', onclick: () => { catUi.cat = null; catUi.q = ''; renderCatalog(); } }, '◀ Kategorier');
     const list = h('ul', { class: 'list catlist' }, shown.length ? shown.map(x => h('li', {},
       h('div', { class: 'item' },
@@ -1340,7 +1804,7 @@ function hpCommit(c, raw) {
   if (c.hp > 0) c.ds = null;
 }
 function cellIn(c, key, value, label, onset, ph) {
-  return h('input', { class: 'cin', type: 'text', autocomplete: 'off', spellcheck: 'false', value: value == null ? '' : value, placeholder: ph || '–',
+  return h('input', { class: 'cin', type: 'text', autocomplete: 'off', spellcheck: 'false', value: value == null ? '' : value, placeholder: ph || '·',
     'aria-label': label + ' for ' + c.name, title: label, 'data-key': key + '-' + c.id,
     onfocus: e => e.target.select(),
     onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } else if (e.key === 'Escape') { e.target.value = value == null ? '' : value; e.target.blur(); } },
@@ -1366,7 +1830,7 @@ function rowEl(c) {
     hpIn.addEventListener('focus', e => { e.target.value = c.hp || 0; e.target.select(); });
   } else if (pct != null) hpIn.classList.add(pct <= 0 ? 'hp0' : pct <= .5 ? 'hplow' : 'hpok');
   return h('li', { class: 'cb ' + c.kind + (active ? ' active' : '') + (dead ? ' dead' : ''), 'data-id': c.id },
-    h('input', { class: 'init', type: 'text', inputmode: 'numeric', autocomplete: 'off', spellcheck: 'false', value: c.init == null ? '' : c.init, placeholder: '–', 'aria-label': 'Initiativ for ' + c.name, 'data-key': 'init-' + c.id,
+    h('input', { class: 'init', type: 'text', inputmode: 'numeric', autocomplete: 'off', spellcheck: 'false', value: c.init == null ? '' : c.init, placeholder: '·', 'aria-label': 'Initiativ for ' + c.name, 'data-key': 'init-' + c.id,
       onfocus: e => e.target.select(),
       onchange: e => { const t = e.target.value.trim().replace(/[−–]/g, '-'); c.init = /^-?\d+$/.test(t) ? parseInt(t, 10) : null; editCombat(); },
       onkeydown: e => { if (e.key === 'Enter') e.target.blur(); } }),
@@ -1602,34 +2066,30 @@ function renderNpc() {
   const hasQ = npcQuery.value.trim() !== '';
   const asking = secretAsk && secretWho === 'npc';
   const open = npcAll || hasQ || asking || document.activeElement === npcQuery;
-  npcList.hidden = !open;
-  if (open) placeNpcList();
+  npcList.hidden = false;
   if (npcLock) npcLock.replaceChildren(icon(secretOpen ? 'key' : 'lock'));
-  if (npcToggle) npcToggle.textContent = npcAll ? 'Skjul alle' : 'Vis alle';
-  const items = asking ? [] : npcMatches(npcAll ? '' : npcQuery.value);
+  const items = asking ? [] : npcMatches(npcQuery.value);
   const extra = secretRows(renderNpc, !hasQ);
   if (asking) { npcList.replaceChildren(...extra); return; }
   npcList.replaceChildren(...(items.length
-    ? items.map(n => h('li', {}, h('button', { type: 'button', class: 'nitem', onclick: () => { openSheet(n.id); npcAll = false; npcQuery.value = ''; npcQuery.blur(); renderNpc(); } }, npcShow(n.md))))
+    ? items.map(n => h('li', {}, h('button', { type: 'button', class: 'nitem', onclick: () => { openSheet(n.id); } }, npcShow(n.md))))
     : [h('li', { class: 'muted' }, S.npcs.list.length ? 'Ingen treff.' : 'Ingen NPC-er ennå. Trykk + Ny.')]), ...extra);
 }
 function initNpc() {
   npcQuery = h('input', { type: 'text', placeholder: 'Søk NPC', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Søk etter NPC' });
-  npcList = h('ul', { class: 'nlist npcdrop' }); npcList.hidden = true; document.body.appendChild(npcList);
+  npcList = h('ul', { class: 'nlist npcinline' });
   npcList.addEventListener('mousedown', e => { if (!(e.target.closest && e.target.closest('input'))) e.preventDefault(); });
   window.addEventListener('resize', () => { if (!npcList.hidden) placeNpcList(); });
   npcLock = h('button', { type: 'button', class: 'btn small', title: 'Skjulte karakterer', 'aria-label': 'Lås opp eller lås skjulte karakterer', onclick: () => { if (secretOpen) { secretOpen = false; secretAsk = false; } else { secretAsk = !(secretAsk && secretWho === 'npc'); secretWho = 'npc'; } renderNpc(); } }, icon('lock'));
   npcToggle = h('button', { type: 'button', class: 'btn small', onclick: () => { npcAll = !npcAll; npcQuery.value = ''; renderNpc(); } }, 'Vis alle');
   npcQuery.addEventListener('input', () => { npcAll = false; renderNpc(); });
   npcQuery.addEventListener('focus', renderNpc);
-  npcQuery.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== npcQuery) { npcAll = false; renderNpc(); } }, 150));
   npcQuery.addEventListener('keydown', e => {
     if (e.key === 'Enter') { const first = npcList.querySelector('.nitem'); if (first) first.click(); }
-    if (e.key === 'Escape') { npcQuery.value = ''; npcAll = false; npcQuery.blur(); renderNpc(); }
+    if (e.key === 'Escape') { npcQuery.value = ''; npcQuery.blur(); renderNpc(); }
   });
   $('#npc').replaceChildren(h('div', { class: 'row' }, h('div', { class: 'grow' }, npcQuery),
-    npcToggle,
-    npcLock));
+    npcLock), npcList);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && sheets.length && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) {
       const top = sheets.reduce((a, b) => (b.z > a.z ? b : a)); if (!top.editing) closeSheet(top.key);
@@ -1644,7 +2104,7 @@ const RULES = [
   ['Conditions', 'Blinded', 'Kan ikke se og feiler automatisk checks som krever syn. Attack rolls mot deg har Advantage, og dine attack rolls har Disadvantage.'],
   ['Conditions', 'Charmed', 'Kan ikke angripe charmeren eller velge den som mål for skadelige effekter. Charmeren har Advantage på sosiale checks mot deg.'],
   ['Conditions', 'Deafened', 'Kan ikke høre og feiler automatisk checks som krever hørsel.'],
-  ['Conditions', 'Exhaustion', 'Nivå 1–6. Alle d20 Tests får −2 per nivå, og Speed reduseres med 5 ft per nivå. Nivå 6 er død. En long rest fjerner ett nivå.'],
+  ['Conditions', 'Exhaustion', 'Nivå 1-6. Alle d20 Tests får −2 per nivå, og Speed reduseres med 5 ft per nivå. Nivå 6 er død. En long rest fjerner ett nivå.'],
   ['Conditions', 'Frightened', 'Disadvantage på ability checks og attack rolls mens du ser kilden til frykten. Du kan ikke frivillig flytte deg nærmere den.'],
   ['Conditions', 'Grappled', 'Speed 0. Disadvantage på attack rolls mot alle unntatt grapperen. Grapperen kan dra deg med seg. Escape: Athletics eller Acrobatics mot DC 8 + grapperens Str mod + Proficiency Bonus.'],
   ['Conditions', 'Incapacitated', 'Ingen actions, bonus actions eller reactions. Concentration brytes, og du kan ikke snakke. Disadvantage på Initiative hvis du er Incapacitated når du ruller.'],
@@ -1698,7 +2158,7 @@ const RULES = [
 
   ['Sjekker og utforsking', 'DC-tabell', 'Very Easy 5, Easy 10, Medium 15, Hard 20, Very Hard 25, Nearly Impossible 30.'],
   ['Sjekker og utforsking', 'Passive Perception', '10 + modifikator. +5 med Advantage og −5 med Disadvantage.'],
-  ['Sjekker og utforsking', 'Proficiency Bonus', 'Nivå 1–4: +2. Nivå 5–8: +3. Nivå 9–12: +4. Nivå 13–16: +5. Nivå 17–20: +6.'],
+  ['Sjekker og utforsking', 'Proficiency Bonus', 'Nivå 1-4: +2. Nivå 5-8: +3. Nivå 9-12: +4. Nivå 13-16: +5. Nivå 17-20: +6.'],
   ['Sjekker og utforsking', 'Spell save DC', '8 + spellcasting ability mod + Proficiency Bonus. Spell attack bonus er mod + Proficiency Bonus.'],
   ['Sjekker og utforsking', 'D20 Test', 'Ability check, saving throw eller attack roll: d20 + modifikator (+ Proficiency Bonus hvis proficient). Natural 20 og 1 teller bare automatisk på attack rolls og death saves.'],
   ['Sjekker og utforsking', 'Group check', 'Alle i gruppen gjør checken. Lykkes minst halvparten, lykkes gruppen.'],
@@ -1756,6 +2216,7 @@ function tickClock() {
 }
 const fitNote = ta => { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; };
 function initNotes() {
+  if (!$('#notes')) return;
   clockD = h('span', { class: 'cdate' });
   noteList = h('div', { class: 'notelist' });
   $('#notes').replaceChildren(h('div', { class: 'nhdr' }, h('div', { class: 'clock' }, clockD)), noteList);
@@ -1803,7 +2264,7 @@ const bankUi = { msg: '', kind: '' };
 const fmtGp = cp => nf.format(cp / 100) + ' gp';
 const fmtUnits = u => ['pp', 'gp', 'sp', 'cp'].filter(d => u[d]).map(d => (u[d] > 0 ? '+' : '') + nf.format(u[d]) + ' ' + d).join(' ');
 function curAcc() { return S.bank.accounts.find(a => a.id === S.bank.active) || S.bank.accounts[0]; }
-function bankSave() { queueSave('bank'); renderBank(); }
+function bankSave() { queueSave('bank'); renderBank(); renderManor(); }
 function bankTx(sign, text, note) {
   const a = curAcc(), r = parseMoney(text, 'gp');
   if (r.error) { bankUi.msg = r.error; bankUi.kind = 'err'; renderBank(); return false; }
@@ -1821,6 +2282,7 @@ function renderBank() {
   const B = S.bank, a = curAcc();
   const accRoot = $('#bank-acc'), mainRoot = $('#bank-main'), itemRoot = $('#bank-items');
   if (!accRoot) return;
+  renderLoans(); shopList('svc'); shopList('mat');
   const newName = h('input', { type: 'text', placeholder: 'Ny konto', autocomplete: 'off', 'aria-label': 'Navn på ny konto', 'data-key': 'bank-new' });
   const addAcc = () => { const n = newName.value.trim(); if (!n) { newName.focus(); return; } const id = 'a' + uid(); B.accounts.push({ id, name: n, coins: newCoins(), items: [], log: [] }); B.active = id; bankSave(); };
   newName.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addAcc(); } });
@@ -1875,8 +2337,6 @@ function renderBank() {
       : h('div', { class: 'muted' }, 'Ingen eiendeler på ' + a.name + ' ennå.')));
 }
 
-/* ---------- Trollskull Manor ---------- */
-function renderManor() { const r = $('#manor'); if (r) r.replaceChildren(); }
 
 /* ---------- sikkerhetskopi ---------- */
 function initBackup() {
@@ -1884,7 +2344,7 @@ function initBackup() {
   $('#bk-import-slot').replaceChildren(twoStep('Erstatt filen', 'Erstatter alt. Velg fil', () => file.click(), 'small ghost'));
   $('#bk-export').addEventListener('click', async () => {
     if (!downloads) return;
-    const payload = { format: 'dm-skjerm-v1', savedAt: new Date().toISOString(), catalog: S.catalog, combat: S.combat, npcs: S.npcs, notes: S.notes, bank: S.bank };
+    const payload = { format: 'dm-skjerm-v1', savedAt: new Date().toISOString(), catalog: S.catalog, combat: S.combat, npcs: S.npcs, notes: S.notes, bank: S.bank, manor: S.manor };
     try { await downloads.save({ filename: 'dm-skjerm-kopi-' + new Date().toISOString().slice(0, 10) + '.json', data: JSON.stringify(payload, null, 2) }); } catch (e) { /* avbrutt */ }
   });
   file.addEventListener('change', async () => {
@@ -1893,7 +2353,7 @@ function initBackup() {
     try {
       const d = JSON.parse(await f.text());
       if (d.format !== 'dm-skjerm-v1') throw new Error('feil format');
-      S.catalog = NORM.catalog(d.catalog); S.combat = NORM.combat(d.combat); S.npcs = NORM.npcs(d.npcs); if (d.notes) S.notes = NORM.notes(d.notes); if (d.bank) S.bank = NORM.bank(d.bank);
+      S.catalog = NORM.catalog(d.catalog); S.combat = NORM.combat(d.combat); S.npcs = NORM.npcs(d.npcs); if (d.notes) S.notes = NORM.notes(d.notes); if (d.bank) S.bank = NORM.bank(d.bank); if (d.manor) S.manor = NORM.manor(d.manor);
       KEYS.forEach(queueSave); renderAll();
     } catch (e) { setStatus('err'); $('#status').textContent = 'Filen kunne ikke leses'; }
   });
