@@ -71,6 +71,18 @@ button, input, select { font: inherit; color: inherit; }
   background: rgba(255,255,255,.28); border: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 6px 18px rgba(70,50,120,.18); }
 .ptab { border: 0; background: transparent; color: #fff; font-weight: 700; font-size: 13px; padding: 4px 14px; border-radius: 999px; cursor: pointer; text-shadow: 0 1px 6px rgba(60,40,110,.4); }
+.gday { order: 2; width: 100%; display: grid; gap: 6px; justify-items: center; margin-top: 4px; position: relative; z-index: 5; }
+.calpop { position: absolute; top: 52px; }
+body:not([data-page=bank]):not([data-page=manor]) .gday { display: none; }
+.gdrow { display: flex; align-items: center; gap: 5px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.3); border: 1px solid rgba(255,255,255,.65); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 6px 18px rgba(70,50,120,.18); }
+.gdate { border: 0; background: transparent; cursor: pointer; text-align: left; padding: 0 6px; line-height: 1.15; color: #fff; text-shadow: 0 1px 6px rgba(60,40,110,.45); }
+.gdate b { display: block; font-size: 13px; white-space: nowrap; }
+.gdate small { font-size: 10px; opacity: .95; white-space: nowrap; }
+.gdate small.newtd { color: #fff3c4; font-weight: 700; }
+.calpop { display: flex; gap: 5px; align-items: center; padding: 6px; border-radius: 16px; background: rgba(255,255,255,.88); box-shadow: 0 8px 24px rgba(70,50,120,.25); }
+.calpop select { width: auto; padding: 3px 6px; font-size: 12px; }
+.calpop input.calnum { width: 44px; padding: 3px 6px; text-align: center; } .calpop input.calyr { width: 62px; padding: 3px 6px; text-align: center; }
+@media (max-width: 960px) { .gday { margin-top: 0; } .calpop { position: static; } }
 .ptab:hover { background: rgba(255,255,255,.22); }
 .ptab[aria-pressed=true] { background: rgba(255,255,255,.88); color: var(--accent); text-shadow: none; box-shadow: 0 2px 8px rgba(70,50,120,.18); }
 main[hidden] { display: none !important; }
@@ -421,6 +433,12 @@ details.addwrap[open] { padding-bottom: 8px; }
   .cb .nm { grid-column: 2 / -1; }
   #combat, .cscroll { overflow: visible; }
   .loanrow, .loanrow.three { grid-template-columns: 1fr 1fr; }
+  main.pbank, main.pmanor { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .g-c1, .g-c2a, .g-c2b, .g-c3a, .g-c3b { grid-area: auto; }
+  .col > .grow1 { flex: 0 0 auto; }
+  .lnums { grid-template-columns: 1fr 1fr; }
+  .rtop { grid-template-columns: minmax(0, 1fr) 90px 40px 24px; }
+  .gdrow { flex-wrap: wrap; justify-content: center; border-radius: 22px; }
   .mhead { display: none; }
   .mrow { grid-template-columns: 26px minmax(0, 1fr) 70px 24px; }
 
@@ -444,6 +462,7 @@ details.addwrap[open] { padding-bottom: 8px; }
 <path class="wing w1" d="M128 60C120 42 106 24 84 6C92 20 92 30 90 38C100 38 108 44 112 52C118 46 128 46 136 52C140 48 148 50 152 58Z"/>
 <circle cx="205" cy="40" r="1.6" fill="#efe6ff"/></g></svg></div>
 <header class="top">
+  <div class="gday" id="gday" aria-label="Dag i spillet"></div>
   <div class="brand"><span id="errs" style="color:#b3262e;font-weight:700"></span>
     <nav class="ptabs" aria-label="Sider">
       <button type="button" class="ptab" data-page="main">Hovedside</button>
@@ -1074,6 +1093,63 @@ const DEFAULTS = {
 };
 const LOCKED_PCS = [{ id: 'pc-sariel', name: 'Sariel', ac: 10 }, { id: 'pc-ekko', name: 'Ekko', ac: 12 }, { id: 'pc-andoran', name: 'Andoran' }, { id: 'pc-marcus', name: 'Tosk', ac: 13 }];
 const REMOVED_IDS = ['pc-tina', 'pc-tosk'];
+/* ---------- spillkalender (Harptos) ---------- */
+const MONTHS = ['Hammer', 'Alturiak', 'Ches', 'Tarsakh', 'Mirtul', 'Kythorn', 'Flamerule', 'Eleasis', 'Eleint', 'Marpenoth', 'Uktar', 'Nightal'];
+const FEST = { 0: 'Midwinter', 3: 'Greengrass', 6: 'Midsummer', 8: 'Highharvestide', 10: 'Feast of the Moon' };
+const yearCache = {};
+function yearDays(y) {
+  if (yearCache[y]) return yearCache[y];
+  const out = [];
+  MONTHS.forEach((m, i) => {
+    for (let d = 1; d <= 30; d++) out.push({ m: i, d });
+    if (FEST[i]) { out.push({ fest: FEST[i], m: i }); if (i === 6 && y % 4 === 0) out.push({ fest: 'Shieldmeet', m: i }); }
+  });
+  return (yearCache[y] = out);
+}
+function calNorm(c) { const y = Number.isFinite(c && c.y) ? c.y : 1492; let d = Number.isFinite(c && c.d) ? c.d : 0; d = Math.max(0, Math.min(yearDays(y).length - 1, d)); return { y, d }; }
+const calDay = c => yearDays(c.y)[c.d];
+const absDay = c => c.y * 365 + Math.floor((c.y + 3) / 4) + c.d;
+function calShort(c) { c = c || S.bank.cal; const x = calDay(c); return x.fest ? x.fest : x.d + '. ' + MONTHS[x.m]; }
+function calLong(c) { return calShort(c) + ' ' + c.y + ' DR'; }
+function calSub(c) { const x = calDay(c); return x.fest ? 'Festdag, utenfor tendayene' : 'Tenday ' + (Math.floor((x.d - 1) / 10) + 1) + ' i ' + MONTHS[x.m] + ', dag ' + ((x.d - 1) % 10 + 1) + ' av 10'; }
+function calStep(n) {
+  let { y, d } = S.bank.cal;
+  while (n > 0) { d++; if (d >= yearDays(y).length) { y++; d = 0; } n--; }
+  while (n < 0) { d--; if (d < 0) { y--; d = yearDays(y).length - 1; } n++; }
+  S.bank.cal = { y, d };
+}
+function calNextTenday() { let guard = 0; do { calStep(1); guard++; } while (guard < 40 && (calDay(S.bank.cal).fest || (calDay(S.bank.cal).d - 1) % 10 !== 0)); }
+const calUi = { edit: false };
+function renderCal() {
+  const root = $('#gday'); if (!root) return;
+  const c = S.bank.cal, x = calDay(c), newTd = !x.fest && (x.d - 1) % 10 === 0;
+  const go = f => { f(); calUi.edit = false; queueSave('bank'); renderBank(); renderManor(); };
+  let editor = null;
+  if (calUi.edit) {
+    const ms = h('select', { 'aria-label': 'Måned eller festdag', 'data-key': 'cal-m' },
+      MONTHS.flatMap((m, i) => [h('option', { value: 'm' + i }, m)].concat(FEST[i] ? [h('option', { value: 'f' + FEST[i] }, FEST[i])] : []).concat(i === 6 ? [h('option', { value: 'fShieldmeet' }, 'Shieldmeet (hvert 4. år)')] : [])));
+    ms.value = x.fest ? 'f' + x.fest : 'm' + x.m;
+    const dn = h('input', { type: 'text', inputmode: 'numeric', value: x.fest ? '' : x.d, 'aria-label': 'Dag', 'data-key': 'cal-d', class: 'calnum' });
+    const yn = h('input', { type: 'text', inputmode: 'numeric', value: c.y, 'aria-label': 'År', 'data-key': 'cal-y', class: 'calyr' });
+    const ok = () => go(() => {
+      const y = toInt(yn.value.trim(), c.y), days = yearDays(y), v = ms.value;
+      let i = v[0] === 'f' ? days.findIndex(q => q.fest === v.slice(1)) : days.findIndex(q => !q.fest && q.m === +v.slice(1) && q.d === Math.max(1, Math.min(30, toInt(dn.value.trim(), 1))));
+      if (i < 0) i = 0;
+      S.bank.cal = { y, d: i };
+    });
+    [dn, yn].forEach(q => q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } if (e.key === 'Escape') { calUi.edit = false; renderCal(); } }));
+    editor = h('div', { class: 'calpop' }, dn, ms, yn, h('span', { class: 'muted' }, 'DR'), h('button', { type: 'button', class: 'btn primary small', onclick: ok }, 'OK'));
+  }
+  keepFocus(() => fill(root,
+    h('div', { class: 'gdrow' },
+      h('button', { type: 'button', class: 'btn small sq', title: 'Forrige dag', 'aria-label': 'Forrige dag', onclick: () => go(() => calStep(-1)) }, '◀'),
+      h('button', { type: 'button', class: 'gdate', title: 'Trykk for å endre dato', onclick: () => { calUi.edit = !calUi.edit; renderCal(); } },
+        h('b', {}, calLong(c)), h('small', { class: newTd ? 'newtd' : '' }, newTd ? 'Ny tenday! Husk renter og drift' : calSub(c))),
+      h('button', { type: 'button', class: 'btn primary small', onclick: () => go(() => calStep(1)) }, 'Neste dag ▶'),
+      h('button', { type: 'button', class: 'btn small', title: 'Hopp til starten av neste tenday', onclick: () => go(calNextTenday) }, 'Neste tenday')),
+    editor));
+}
+
 /* ---------- felles for bank og hus ---------- */
 function fill(el, ...k) { el.replaceChildren(...k.flat(9).filter(x => x != null && x !== false)); }
 const GP = n => Math.round(n * 100);
@@ -1100,14 +1176,14 @@ function accPay(acc, cp, note) {
   ORDER.forEach(d => { u[d] = -(need[d] || 0); });
   const res = applyUnits(acc.coins, u);
   if (!res) return false;
-  acc.log.unshift({ t: Date.now(), delta: u, note: note || '', prev: Object.assign({}, acc.coins) });
+  acc.log.unshift({ t: Date.now(), g: calShort(), delta: u, note: note || '', prev: Object.assign({}, acc.coins) });
   acc.log = acc.log.slice(0, 200);
   acc.coins = Object.assign(newCoins(), res.coins);
   return true;
 }
 function accDeposit(acc, cp, note) {
   const s = splitGp(cp);
-  acc.log.unshift({ t: Date.now(), delta: { gp: s.gp, sp: s.sp, cp: s.cp }, note: note || '', prev: Object.assign({}, acc.coins) });
+  acc.log.unshift({ t: Date.now(), g: calShort(), delta: { gp: s.gp, sp: s.sp, cp: s.cp }, note: note || '', prev: Object.assign({}, acc.coins) });
   acc.log = acc.log.slice(0, 200);
   ['gp', 'sp', 'cp'].forEach(d => { acc.coins[d] = (acc.coins[d] || 0) + s[d]; });
 }
@@ -1184,6 +1260,7 @@ const SEED_MENU = [
   ['Stek med tilbehør', 'Justyn Rassk', 0.3, 0.8, false]
 ];
 function normEstateBank(b) {
+  b.cal = calNorm(b.cal);
   if (!b.bankName) b.bankName = 'The Gilded Scale';
   if (!b.advisor) b.advisor = 'Ottilie Penbright';
   if (!Array.isArray(b.loans)) b.loans = [];
@@ -1217,7 +1294,7 @@ function renderLoans() {
     const r = parseMoney(amt.value, 'gp'); const pr = parseFloat(String(rate.value).replace(',', '.'));
     if (r.error || r.cp <= 0) { estUi.loan = r.error || 'Skriv et beløp.'; estUi.loanKind = 'err'; renderLoans(); return; }
     const acc = payAcc();
-    B.loans.push({ id: uid(), t: Date.now(), name: why.value.trim() || 'Lån', principal: r.cp, balance: r.cp, rate: Number.isFinite(pr) ? pr : 0, paid: 0, acc: acc.id });
+    B.loans.push({ id: uid(), t: Date.now(), g: calShort(), name: why.value.trim() || 'Lån', principal: r.cp, balance: r.cp, rate: Number.isFinite(pr) ? pr : 0, paid: 0, acc: acc.id });
     accDeposit(acc, r.cp, 'Lån fra ' + B.bankName + (why.value.trim() ? ': ' + why.value.trim() : ''));
     estUi.loan = fmtCp(r.cp) + ' satt inn på ' + acc.name + '.'; estUi.loanKind = 'ok'; bankSave();
   };
@@ -1243,7 +1320,7 @@ function renderLoans() {
       pay.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doPay(); } });
       const interest = Math.round(l.balance * l.rate / 100);
       return h('li', { class: 'loan' + (l.balance <= 0 ? ' done' : '') },
-        h('div', { class: 'lhead' }, h('strong', {}, l.name), h('span', { class: 'muted' }, timeStr(l.t)), h('span', { class: 'grow' }),
+        h('div', { class: 'lhead' }, h('strong', {}, l.name), h('span', { class: 'muted' }, l.g || timeStr(l.t)), h('span', { class: 'grow' }),
           l.balance <= 0 ? twoStep('Fjern', 'Sikker?', () => { B.loans = B.loans.filter(x => x !== l); bankSave(); }, 'small ghost') : null),
         h('div', { class: 'lnums' },
           h('div', {}, h('small', {}, 'Lånt'), h('b', {}, fmtCp(l.principal))),
@@ -1264,7 +1341,7 @@ function shopList(kind) {
     const n = Math.max(1, toInt(String(qty).trim(), 1)), total = x.price * n, acc = payAcc();
     const what = (isSvc ? 'Leie: ' : 'Materialer: ') + (n > 1 ? n + ' × ' : '') + x.name + (isSvc && x.unit === 'dag' ? ' (' + n + ' dag' + (n > 1 ? 'er' : '') + ')' : '');
     if (!accPay(acc, total, what)) { estUi[ui] = 'Ikke nok på ' + acc.name + ' (' + fmtCp(totalCp(acc.coins)) + ').'; estUi[ui + 'Kind'] = 'err'; bankSave(); return; }
-    B.orders.unshift({ id: uid(), t: Date.now(), kind, name: x.name, qty: n, unit: x.unit, total, acc: acc.id, status: isSvc ? 'bestilt' : 'levert' });
+    B.orders.unshift({ id: uid(), t: Date.now(), g: calShort(), gs: absDay(S.bank.cal), kind, name: x.name, qty: n, unit: x.unit, total, acc: acc.id, status: isSvc ? 'bestilt' : 'levert' });
     B.orders = B.orders.slice(0, 150);
     estUi[ui] = 'Betalte ' + fmtCp(total) + ' fra ' + acc.name + '.'; estUi[ui + 'Kind'] = 'ok'; bankSave();
   };
@@ -1285,7 +1362,7 @@ function shopList(kind) {
     msgEl(estUi[ui], estUi[ui + 'Kind']),
     hires.length ? h('div', { class: 'sub' }, 'Leid inn nå') : null,
     hires.length ? h('ul', { class: 'list' }, hires.map(o => h('li', { class: 'item' },
-      h('span', { class: 'nm' }, (o.qty > 1 ? o.qty + ' × ' : '') + o.name, h('em', {}, fmtCp(o.total) + ' · ' + timeStr(o.t))),
+      h('span', { class: 'nm' }, (o.qty > 1 ? o.qty + ' × ' : '') + o.name, h('em', {}, fmtCp(o.total) + ' · ' + (o.unit === 'dag' && o.gs != null ? (absDay(S.bank.cal) - o.gs + 1 > o.qty ? 'tiden er ute, sett til ferdig' : 'dag ' + Math.max(1, absDay(S.bank.cal) - o.gs + 1) + ' av ' + o.qty) : (o.g || timeStr(o.t))))),
       h('button', { type: 'button', class: 'btn small stat ' + o.status, title: 'Trykk for å endre status', onclick: () => { o.status = NEXT[o.status] || 'ferdig'; bankSave(); } }, o.status)))) : null,
     ...Object.keys(groups).map(g => [h('div', { class: 'sub' }, g), h('ul', { class: 'list' }, groups[g].map(x => {
       const q = h('input', { type: 'text', inputmode: 'numeric', value: '1', 'aria-label': 'Antall', title: isSvc && x.unit === 'dag' ? 'Antall dager' : 'Antall', 'data-key': 'q-' + x.id, class: 'qty', autocomplete: 'off', onfocus: e => e.target.select() });
@@ -1429,11 +1506,11 @@ function renderManor() {
           const acc = payAcc();
           if (run.cp > 0) accDeposit(acc, run.cp, 'Overskudd fra ' + M.name);
           else if (!accPay(acc, -run.cp, 'Drift av ' + M.name)) { run.err = 'Ikke nok på ' + acc.name + '.'; renderManor(); return; }
-          run.booked = true; M.runs.unshift({ t: Date.now(), total: run.total, cp: run.cp }); M.runs = M.runs.slice(0, 30);
+          run.booked = true; M.runs.unshift({ t: Date.now(), g: calShort(), total: run.total, cp: run.cp }); M.runs = M.runs.slice(0, 30);
           queueSave('bank'); renderBank(); manorSave();
         } }, run.cp > 0 ? 'Sett inn i ' + payAcc().name : 'Betal fra ' + payAcc().name) : null,
       run.err ? h('div', { class: 'msg err' }, run.err) : null) : h('div', { class: 'muted' }, 'Etter DMG s. 129: d100 + antall dager. Det som betales eller tjenes, føres i banken.'),
-    M.runs.length ? h('ul', { class: 'log' }, M.runs.slice(0, 6).map(x => h('li', {}, h('time', {}, timeStr(x.t)), h('b', { class: x.cp < 0 ? 'neg' : 'pos' }, (x.cp > 0 ? '+' : '') + fmtCp(x.cp)), h('span', {}, 'kast ' + x.total)))) : null));
+    M.runs.length ? h('ul', { class: 'log' }, M.runs.slice(0, 6).map(x => h('li', {}, h('time', {}, x.g || timeStr(x.t)), h('b', { class: x.cp < 0 ? 'neg' : 'pos' }, (x.cp > 0 ? '+' : '') + fmtCp(x.cp)), h('span', {}, 'kast ' + x.total)))) : null));
 }
 
 const NORM = {
@@ -2254,6 +2331,7 @@ function showPage(name) {
   document.querySelectorAll('main.page').forEach(m => { m.hidden = m.dataset.page !== name; });
   document.querySelectorAll('.ptab').forEach(b => b.setAttribute('aria-pressed', b.dataset.page === name ? 'true' : 'false'));
   try { localStorage.setItem(LSK + 'page', name); } catch (e) { /* ok */ }
+  document.body.dataset.page = name;
   closePop();
 }
 function initPages() {
@@ -2274,7 +2352,7 @@ function bankTx(sign, text, note) {
   const u = {}; ORDER.forEach(d => u[d] = sign * r.units[d]);
   const res = applyUnits(a.coins, u);
   if (!res) { bankUi.msg = 'Ikke nok penger. ' + a.name + ' har ' + fmtGp(totalCp(a.coins)) + '.'; bankUi.kind = 'err'; renderBank(); return false; }
-  a.log.unshift({ t: Date.now(), delta: u, note: note || '', prev: Object.assign({}, a.coins) });
+  a.log.unshift({ t: Date.now(), g: calShort(), delta: u, note: note || '', prev: Object.assign({}, a.coins) });
   a.log = a.log.slice(0, 200);
   a.coins = Object.assign(newCoins(), res.coins);
   bankUi.msg = res.changed ? 'Vekslet automatisk for å gå opp.' : ''; bankUi.kind = 'ok';
@@ -2285,7 +2363,7 @@ function renderBank() {
   const B = S.bank, a = curAcc();
   const accRoot = $('#bank-acc'), mainRoot = $('#bank-main'), itemRoot = $('#bank-items');
   if (!accRoot) return;
-  renderLoans(); shopList('svc'); shopList('mat');
+  renderLoans(); shopList('svc'); shopList('mat'); renderCal();
   const newName = h('input', { type: 'text', placeholder: 'Ny konto', autocomplete: 'off', 'aria-label': 'Navn på ny konto', 'data-key': 'bank-new' });
   const addAcc = () => { const n = newName.value.trim(); if (!n) { newName.focus(); return; } const id = 'a' + uid(); B.accounts.push({ id, name: n, coins: newCoins(), items: [], log: [] }); B.active = id; bankSave(); };
   newName.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addAcc(); } });
@@ -2303,7 +2381,7 @@ function renderBank() {
         const v = Math.max(0, toInt(e.target.value.trim(), a.coins[d] || 0)), diff = v - (a.coins[d] || 0);
         if (!diff) { renderBank(); return; }
         const u = newCoins(); u[d] = diff;
-        a.log.unshift({ t: Date.now(), delta: u, note: 'Rettet for hånd', prev: Object.assign({}, a.coins) });
+        a.log.unshift({ t: Date.now(), g: calShort(), delta: u, note: 'Rettet for hånd', prev: Object.assign({}, a.coins) });
         a.coins[d] = v; bankUi.msg = ''; bankSave();
       } }))));
   const amt = h('input', { type: 'text', placeholder: 'Beløp, f.eks. 25 gp', title: 'For eksempel 25 gp eller 3 sp 4 cp', autocomplete: 'off', 'aria-label': 'Beløp', 'data-key': 'bank-amt' });
@@ -2313,7 +2391,7 @@ function renderBank() {
   note.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(1); } });
   const log = a.log.length ? h('ul', { class: 'log' }, a.log.slice(0, 60).map((x, i) => {
     const cp = totalCp(x.delta);
-    return h('li', {}, h('time', {}, timeStr(x.t)), h('b', { class: cp < 0 ? 'neg' : 'pos' }, fmtUnits(x.delta) || '0'), h('span', {}, x.note || ''),
+    return h('li', {}, h('time', {}, x.g || timeStr(x.t)), h('b', { class: cp < 0 ? 'neg' : 'pos' }, fmtUnits(x.delta) || '0'), h('span', {}, x.note || ''),
       i === 0 && x.prev ? h('button', { type: 'button', class: 'btn small ghost', onclick: () => { a.coins = Object.assign(newCoins(), x.prev); a.log.shift(); bankUi.msg = 'Angret.'; bankUi.kind = 'ok'; bankSave(); } }, 'Angre') : null);
   })) : h('div', { class: 'muted' }, 'Ingen bevegelser ennå.');
   const rename = h('input', { type: 'text', value: a.name, 'aria-label': 'Navn på kontoen', 'data-key': 'bank-rename', onkeydown: e => { if (e.key === 'Enter') e.target.blur(); },
