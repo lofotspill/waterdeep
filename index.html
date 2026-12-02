@@ -1246,6 +1246,7 @@ const SEED_MENU = [
 ];
 function normEstateBank(b) {
   b.cal = calNorm(b.cal);
+  if (!b.calSet) { b.cal = { y: 1492, d: 61 }; b.calSet = true; } // 1. Ches 1492 DR
   if (!b.bankName) b.bankName = 'The Gilded Scale';
   if (!b.advisor) b.advisor = 'Ottilie Penbright';
   if (!Array.isArray(b.loans)) b.loans = [];
