@@ -266,6 +266,7 @@ details.addwrap[open] { padding-bottom: 8px; }
 .cb .cin.hpok { color: #1f7a5a; }
 .cb .cin.hplow { color: #b0661a; }
 .cb .cin.hp0 { color: var(--bad); }
+.cb .cin.withtemp { color: #2f6fc4; background: rgba(120,170,240,.18); border-color: rgba(90,140,220,.45); }
 .cb .condbtn { width: 100%; min-width: 0; padding: 3px 0; }
 .cb .xdel { width: 26px; }
 .ds { display: flex; align-items: center; gap: 4px; margin-top: 3px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -1357,8 +1358,13 @@ function rowEl(c) {
   const tag = isPc ? h('span', { class: 'tag pc' }, KIND.pc)
     : h('button', { type: 'button', class: 'tag ' + c.kind, title: 'Bytt mellom NPC og Fiende', onclick: () => { c.kind = c.kind === 'npc' ? 'monster' : 'npc'; saveCombat(); } }, KIND[c.kind]);
   const pct = c.max > 0 ? Math.max(0, Math.min(1, c.hp / c.max)) : null;
-  const hpIn = cellIn(c, 'hp', hasHp ? c.hp : null, 'HP (skriv -7 for skade, +5 for heling)', v => hpCommit(c, v));
-  if (pct != null) hpIn.classList.add(pct <= 0 ? 'hp0' : pct <= .5 ? 'hplow' : 'hpok');
+  const tmp = c.temp > 0 ? c.temp : 0;
+  const hpIn = cellIn(c, 'hp', hasHp || tmp ? (c.hp || 0) + tmp : null, 'HP (skriv -7 for skade, +5 for heling)', v => hpCommit(c, v));
+  if (tmp) {
+    hpIn.classList.add('withtemp');
+    hpIn.title = (c.hp || 0) + ' HP + ' + tmp + ' temp. Skriv -7 for skade (tar temp først), +5 for heling';
+    hpIn.addEventListener('focus', e => { e.target.value = c.hp || 0; e.target.select(); });
+  } else if (pct != null) hpIn.classList.add(pct <= 0 ? 'hp0' : pct <= .5 ? 'hplow' : 'hpok');
   return h('li', { class: 'cb ' + c.kind + (active ? ' active' : '') + (dead ? ' dead' : ''), 'data-id': c.id },
     h('input', { class: 'init', type: 'text', inputmode: 'numeric', autocomplete: 'off', spellcheck: 'false', value: c.init == null ? '' : c.init, placeholder: '–', 'aria-label': 'Initiativ for ' + c.name, 'data-key': 'init-' + c.id,
       onfocus: e => e.target.select(),
